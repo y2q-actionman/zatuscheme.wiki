@@ -4,6 +4,7 @@
 * defineのところのvar検証をlambda式にすれば前側に引っ張りだして自然な順序にできる
 * stackとenvは一緒
 * string::compare -> strcmp()
+* evalの式解析でnullpを使っていく
 
 ## gcc 4.7
 * non-static initializer を適用
