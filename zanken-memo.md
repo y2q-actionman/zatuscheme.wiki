@@ -6,6 +6,7 @@
 * defineのところのvar検証をlambda式にすれば前側に引っ張りだして自然な順序にできる
 * stackとenvは一緒
 * test/ では前ヘッダ一発読み込みでも用意。それをprecompile..
+* string::compare -> strcmp()
 
 ## gcc 4.7
 * non-static initializer を適用
