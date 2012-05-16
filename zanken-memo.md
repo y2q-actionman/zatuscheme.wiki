@@ -1,4 +1,5 @@
-* define実装
+* begin実装とmulti line eval
+* lexical closure
 
 ## cleanup
 * defineのところのvar検証をlambda式にすれば前側に引っ張りだして自然な順序にできる
