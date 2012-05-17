@@ -13,6 +13,5 @@
 ## 優先度低
 * std::string排除計画。
 * inline関数はヘッダでinline宣言しとく
-* test/ では前ヘッダ一発読み込みでも用意。それをprecompile..
 * デバッグ関数に attribute cold を付けて回る遊び
 
