@@ -3,7 +3,6 @@
 
 ## cleanup
 * stackとenvは一緒
-* string::compare -> strcmp()
 * evalの式解析でnullpを使っていく
 
 ## gcc 4.7
