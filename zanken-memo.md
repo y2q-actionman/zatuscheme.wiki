@@ -1,4 +1,5 @@
-* begin実装
+* 構文実装
+    * define-syntaxでやってる内容を、C++ソースで表現するのが簡単か？
 * lexical closure
 
 ## cleanup
