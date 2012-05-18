@@ -1,4 +1,4 @@
-* begin実装とmulti line eval
+* begin実装
 * lexical closure
 
 ## cleanup
