@@ -3,7 +3,6 @@
 * lexical closure
 
 ## cleanup
-* stackとenvは一緒
 * evalの式解析でnullpを使っていく
 
 ## gcc 4.7
