@@ -1,6 +1,8 @@
 * 構文実装
     * define-syntaxでやってる内容を、C++ソースで表現するのが簡単か？
 * lexical closure
+* traditional macro
+* R5RS macro
 
 ## cleanup
 * evalの式解析でnullpを使っていく
