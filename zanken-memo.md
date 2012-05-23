@@ -2,7 +2,7 @@
     * define-syntaxでやってる内容を、C++ソースで表現するのが簡単か？
 * lexical closure
     * envをコピーして積む実装が出来、定数の持ち運びはできるようになった
-    * spagetthi stack 的にenvをつなぐほうがやりやすいかも
+    * spagetthi stack 的にenvをつなぐほうが後々やりやすいかも
 * traditional macro
 * R5RS macro
 
