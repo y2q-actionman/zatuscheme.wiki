@@ -3,8 +3,10 @@
 * values stack
 * env chain
 
+***
+
 1. S式をcodesに積んだところからスタート
-2. switch(top.tag())
+2. `(let ((code (pop codes))) (case (tag code) ...))`
     * self-evaluating: valuesに積む。おわり
     * symbol: envから引いてvaluesに積む。終わり
     * list: リストの中身をcodes stackに展開する
@@ -15,4 +17,4 @@
         * 特定の評価順序がある場合は、それに応じた展開をする
     * VM命令-関数呼出: 引数はvaluesから回収
     * VM命令-macro: マクロ展開した結果がvaluesにあるとして、それをcodesに引き戻して評価しなおす
-3. codesが空になったら終わり。結果はvaluesから出てくる。
+3. 上項をループし、codesが空になったら終わり。結果はvaluesから出てくる。
