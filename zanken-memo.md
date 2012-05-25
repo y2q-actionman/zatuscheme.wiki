@@ -1,3 +1,6 @@
+* tail call 最適化
+    * codeの評価スタックをCスタックから切り離して展開する必要がある
+    * -> eval()の再帰呼び出しを止める
 * 構文実装
     * define-syntaxでやってる内容を、C++ソースで表現するのが簡単か？
 * traditional macro
