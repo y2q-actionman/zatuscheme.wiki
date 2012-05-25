@@ -1,5 +1,7 @@
 new->old順
 
+* (2012-05-25) lexical closure
+    * spagetthi stack 的にenvをcons listでつないだ
 * (2012-05-22) stackとenvは一緒
 * (2012-05-17) （やらなかった） test/ では前ヘッダ一発読み込みでも用意。それをprecompile..
     * コンパイル済みヘッダについて依存関係構築が簡単にできそうになく、そのせいで問題を引き起こしそう
