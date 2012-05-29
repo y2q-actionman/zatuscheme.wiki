@@ -20,4 +20,5 @@
 * デバッグ関数に attribute cold を付けて回る遊び
 * symbolにkeywordか否かの判定結果をあらかじめ持たしてしまおう
     * to_keyword() を縮めても問題なくなる？
+* variadic template で固定長リストマッチ
 
