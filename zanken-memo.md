@@ -18,4 +18,5 @@
 * std::string排除計画。
 * inline関数はヘッダでinline宣言しとく
 * デバッグ関数に attribute cold を付けて回る遊び
+* symbolにkeywordか否かの判定結果をあらかじめ持たしてしまおう
 
