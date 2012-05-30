@@ -22,4 +22,6 @@
 * symbolにkeywordか否かの判定結果をあらかじめ持たしてしまおう
     * to_keyword() を縮めても問題なくなる？
 * variadic template で固定長リストマッチ
+* native func で既定数引数を取り出す仕組み
+    * sta::array ?
 
