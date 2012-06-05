@@ -5,6 +5,10 @@
     * define-syntaxでやってる内容を、C++ソースで表現するのが簡単か？
 * traditional macro
 * R5RS macro
+* 評価結果をどこに置くか
+    * stack top?
+    * code stack top?
+    * 専用れじすた？
 
 ## cleanup
 * evalの式解析でnullpを使っていく
