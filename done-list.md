@@ -1,5 +1,6 @@
 new->old順
 
+* (2012-06-07) tail call 最適化
 * (2012-05-25) lexical closure
     * spagetthi stack 的にenvをcons listでつないだ
 * (2012-05-22) stackとenvは一緒
