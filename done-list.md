@@ -1,5 +1,8 @@
 new->old順
 
+* (2012-06-0?) symbolにkeywordか否かの判定結果をあらかじめ持たしてしまおう
+* (2012-06-0?) variadic template で固定長リストマッチ
+* (2012-06-0?) native func で既定数引数を取り出す仕組み
 * (2012-06-07) tail call 最適化
 * (2012-05-25) lexical closure
     * spagetthi stack 的にenvをcons listでつないだ
