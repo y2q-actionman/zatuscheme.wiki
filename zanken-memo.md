@@ -17,11 +17,6 @@
 * std::string排除計画。
 * inline関数はヘッダでinline宣言しとく
 * デバッグ関数に attribute cold を付けて回る遊び
-* symbolにkeywordか否かの判定結果をあらかじめ持たしてしまおう
-    * to_keyword() を縮めても問題なくなる？
-* variadic template で固定長リストマッチ
-* native func で既定数引数を取り出す仕組み
-    * sta::array ?
 * 全ての評価式を一気にcode stackに入れる必要はない
     * 評価式 -> VM命令 -> 残り評価式 -> ...  と持っておくとか
     * 一端逆順に全部取り出す begin 対策として・・
