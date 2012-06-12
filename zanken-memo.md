@@ -1,3 +1,4 @@
+* quasiquote
 * 構文実装
     * define-syntaxでやってる内容を、C++ソースで表現するのが簡単か？
 * traditional macro
@@ -24,4 +25,6 @@
 * 全ての評価式を一気にcode stackに入れる必要はない
     * 評価式 -> VM命令 -> 残り評価式 -> ...  と持っておくとか
     * 一端逆順に全部取り出す begin 対策として・・
+* VM stackの内部vectorを見せちゃって、任意に書き換えられるように
+    * quasiauote - dotlist とかの効率化
 
