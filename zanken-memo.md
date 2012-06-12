@@ -1,4 +1,5 @@
 * quasiquote
+    * 将来的に、引数回収の仕組みをnative callと同じにしてソースを減らしたい
 * 構文実装
     * define-syntaxでやってる内容を、C++ソースで表現するのが簡単か？
 * traditional macro
