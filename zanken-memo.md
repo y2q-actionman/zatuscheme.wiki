@@ -29,4 +29,4 @@
 * VM stackの内部vectorを見せちゃって、任意に書き換えられるように
     * quasiauote とかの効率化
 * quasiquoteの引数回収の仕組みを、同等のnative callと同じにしてソースを減らしたい
-
+* lambdaが作られなかった場合の環境をきちんとdelete
