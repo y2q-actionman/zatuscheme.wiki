@@ -1,5 +1,8 @@
 * 構文実装
-    * define-syntaxでやってる内容を、C++ソースで表現するのが簡単か？
+    * native macroを使う
+* traditional macro
+    * lambda 構文みたいに macro-function 構文とか
+    * defmacro は (define hoge (macro-function ()) に展開されればよい
 * R5RS macro
 * keyword の整理
 * 数値操作
