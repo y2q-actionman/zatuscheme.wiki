@@ -1,9 +1,5 @@
 * 構文実装
     * define-syntaxでやってる内容を、C++ソースで表現するのが簡単か？
-* traditional macro
-    * list-to-stackで引数をarg stackに評価せずに展開して放りこむ
-    * 関数呼出する
-    * 戻り値をcode()に置き直して再eval()
 * R5RS macro
 * keyword の整理
 * 数値操作
