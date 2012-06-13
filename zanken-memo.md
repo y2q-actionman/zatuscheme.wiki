@@ -30,3 +30,7 @@
     * quasiauote とかの効率化
 * quasiquoteの引数回収の仕組みを、同等のnative callと同じにしてソースを減らしたい
 * lambdaが作られなかった場合の環境をきちんとdelete
+    * VM側で管理できる
+        * lambdaが出来なかった: 捨てる
+        * lambdaが出来た: その上の環境まで全部markされる。
+        * VMに一個フラグがあればいいはず
