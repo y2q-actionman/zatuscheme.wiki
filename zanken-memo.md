@@ -4,6 +4,7 @@
 * traditional macro
     * lambda 構文みたいに macro-function 構文とか
     * defmacro は (define hoge (macro-function ()) に展開されればよい
+    * もしくは function->macro! とか・・
 * R5RS macro
 * keyword の整理
 * 数値操作
