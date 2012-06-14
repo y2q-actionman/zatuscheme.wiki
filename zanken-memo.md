@@ -1,3 +1,4 @@
+* define は local set じゃないとまずい
 * 構文実装
     * native macroを使う
 * traditional macro
