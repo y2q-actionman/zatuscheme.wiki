@@ -14,7 +14,6 @@
 ## cleanup
 * evalの式解析でnullpを使っていく
 * VM内部に触るインターフェースが不均一
-* VM_op を関数ポインタにしちゃう
 * Lisp_ptrはexplicit外していいかも
 
 ## gcc 4.7
