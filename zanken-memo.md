@@ -20,6 +20,7 @@
 * functionの型変数をすなおに分ける
 * vm.ccの検索と置き換えを統合
 * syntaxも関数ポインタにしちゃう？
+* function::arginfo のコンストラクタを書き換えて括弧をへらす
 
 ## gcc 4.7
 * non-static initializer を適用
