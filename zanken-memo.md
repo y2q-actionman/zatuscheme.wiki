@@ -15,6 +15,8 @@
 * VM内部に触るインターフェースが不均一
 * Lisp_ptrはexplicit外していいかも
 * 組み込みマクロ expand-define で関数定義のdefineを展開する
+* 効率的な組み込みマクロのため、&whole パラメータを実装する
+    * 関数呼び出しでも常に入ってくる実装になりそうだが・・
 
 ## gcc 4.7
 * non-static initializer を適用
