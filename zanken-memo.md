@@ -17,10 +17,8 @@
 * 組み込みマクロ expand-define で関数定義のdefineを展開する
 * 効率的な組み込みマクロのため、&whole パラメータを実装する
     * 関数呼び出しでも常に入ってくる実装になりそうだが・・
-* functionの型変数をすなおに分ける
 * syntaxも関数ポインタにしちゃう？
     * というより、macro-call の一種として &whole の一引数で呼ぶvariantを用意する
-* function::arginfo のコンストラクタを書き換えて括弧をへらす
 
 ## gcc 4.7
 * non-static initializer を適用
