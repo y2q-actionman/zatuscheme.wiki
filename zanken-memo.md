@@ -1,4 +1,3 @@
-* define は local set じゃないとまずい
 * 構文実装
     * native macroを使う
 * traditional macro
@@ -15,6 +14,7 @@
 * evalの式解析でnullpを使っていく
 * VM内部に触るインターフェースが不均一
 * Lisp_ptrはexplicit外していいかも
+* 組み込みマクロ expand-define で関数定義のdefineを展開する
 
 ## gcc 4.7
 * non-static initializer を適用
