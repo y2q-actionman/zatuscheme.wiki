@@ -21,7 +21,10 @@
     * というより、macro-call の一種として &whole の一引数で呼ぶvariantを用意する
     * whole-function が必要・・
     * functionもmacroもwholeやるなら、どっちにもデフォルトの機能としてwholeのせちゃうのがいいか？
-        * 引数を0個にすれば、そんなにひどい効率悪化にはならないはず
+        * 引数を0個にして余計に積まないように、そんなにひどい効率悪化にはならないはず
+    * wholeパラメータ名をarginfoに置く。nullならwholeをbindしなければよい
+        * 組み込み関数とかで設定できるように
+        * arginfo parserを後々拡張
 
 ## gcc 4.7
 * non-static initializer を適用
