@@ -19,6 +19,8 @@
     * 関数呼び出しでも常に入ってくる実装になりそうだが・・
 * syntaxも関数ポインタにしちゃう？
     * というより、macro-call の一種として &whole の一引数で呼ぶvariantを用意する
+    * whole-function が必要・・
+    * functionもmacroもwholeやるなら、どっちにもデフォルトの機能としてwholeのせちゃうのがいいか？
 
 ## gcc 4.7
 * non-static initializer を適用
