@@ -49,3 +49,4 @@
 * stackの中身をやっぱりdequeにする
 * native funcをinterpreted funcと別の型にしてconstで常に扱えるようにし、バイナリに仕込みやすくする
 * 型名の命名規約を統一する
+* gcov対応
