@@ -47,3 +47,4 @@
         * lambdaが出来た: その上の環境まで全部捨てられなくなる
     * VMにフラグがあればいいはず。環境といっしょにframe historyで管理すれば・・
 * stackの中身をやっぱりdequeにする
+* native funcをinterpreted funcと別の型にしてconstで常に扱えるようにし、バイナリに仕込みやすくする
