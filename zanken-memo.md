@@ -48,6 +48,7 @@
     * VMにフラグがあればいいはず。環境といっしょにframe historyで管理すれば・・
 * stackの中身をやっぱりdequeにする
 * native funcをinterpreted funcと別の型にしてconstで常に扱えるようにし、バイナリに仕込みやすくする
+    * builtin用関数群をconstexprで表現できないといけない
 * 型名の命名規約を統一する
 * gcov対応
 * undefined/uninitialized な値の初期化をサボる
