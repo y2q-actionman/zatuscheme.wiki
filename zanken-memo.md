@@ -1,3 +1,4 @@
+# important
 * 構文実装
     * native macroを使う
 * traditional macro
@@ -10,7 +11,7 @@
     * 基本的には破壊的な変更をするメンバ関数で実装
     * "+=" 的なものだけ用意
 
-## cleanup
+# cleanup
 * evalの式解析でnullpを使っていく
 * VM内部に触るインターフェースが不均一
 * Lisp_ptrはexplicit外していいかも
@@ -26,12 +27,12 @@
         * 組み込み関数とかで設定できるように
         * arginfo parserを後々拡張
 
-## gcc 4.7
+# gcc 4.7
 * non-static initializer を適用
     * Function::Arginfo など
 * delegate constructor
 
-## 優先度低
+# 優先度低
 * std::string排除計画。
 * inline関数はヘッダでinline宣言しとく
 * デバッグ関数に attribute cold を付けて回る遊び
@@ -52,3 +53,5 @@
 * 型名の命名規約を統一する
 * gcov対応
 * undefined/uninitialized な値の初期化をサボる
+* autoconfでfmemopenまわりを判定して代わりのコードを入れられるように
+* このwikiをorg-modeにする
