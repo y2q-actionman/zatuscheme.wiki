@@ -56,3 +56,4 @@
 * autoconfでfmemopenまわりを判定して代わりのコードを入れられるように
 * このwikiをorg-modeにする
 * -Winlineつけてコードサイズを調整
+* やっぱり-Wswitch-enumをやめる
