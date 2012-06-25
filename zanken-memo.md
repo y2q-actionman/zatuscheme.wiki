@@ -55,3 +55,4 @@
 * undefined/uninitialized な値の初期化をサボる
 * autoconfでfmemopenまわりを判定して代わりのコードを入れられるように
 * このwikiをorg-modeにする
+* -Winlineつけてコードサイズを調整
