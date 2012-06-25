@@ -56,4 +56,5 @@
 * autoconfでfmemopenまわりを判定して代わりのコードを入れられるように
 * このwikiをorg-modeにする
 * -Winlineつけてコードサイズを調整
-* やっぱり-Wswitch-enumをやめる
+* やっぱり-Wswitch-enumをやめる？
+* 実行時に使うシンボルは毎回internするんじゃなくて、どこかglobalなところに初期化時に置く
