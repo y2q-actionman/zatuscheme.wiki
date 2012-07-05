@@ -1,3 +1,4 @@
+
 # important
 * 構文実装
     * native macroを使う
@@ -39,6 +40,7 @@
 * 全ての評価式を一気にcode stackに入れる必要はない
     * 評価式 -> VM命令 -> 残り評価式 -> ...  と持っておくとか
     * 一端逆順に全部取り出す begin 対策として・・
+    * *lazy expand* とでも呼ぶか
 * VM stackの内部vectorを見せちゃって、任意に書き換えられるように
     * quasiauote とかの効率化
 * quasiquoteの引数回収の仕組みを、同等のnative callと同じにしてソースを減らしたい
@@ -59,3 +61,4 @@
 * やっぱり-Wswitch-enumをやめる？
 * 実行時に使うシンボルは毎回internするんじゃなくて、どこかglobalなところに初期化時に置く
     * シンボルテーブルの初期化時に与えたり・・
+* stack取り出しtemplateを、iterator使用に書き換え
