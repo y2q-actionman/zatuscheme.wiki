@@ -27,6 +27,7 @@
     * wholeパラメータ名をarginfoに置く。nullならwholeをbindしなければよい
         * 組み込み関数とかで設定できるように
         * arginfo parserを後々拡張
+* builtin_whole のようなファイルを作って、色々まとめる。
 
 # gcc 4.7
 * non-static initializer を適用
