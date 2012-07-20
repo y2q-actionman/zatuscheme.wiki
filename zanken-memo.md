@@ -14,7 +14,6 @@
 
 # cleanup
 * evalの式解析でnullpを使っていく
-* VM内部に触るインターフェースが不均一
 * Lisp_ptrはexplicit外していいかも
 * 組み込みマクロ expand-define で関数定義のdefineを展開する
 * 効率的な組み込みマクロのため、&whole パラメータを実装する
@@ -51,8 +50,6 @@
         * lambdaが出来た: その上の環境まで全部捨てられなくなる
     * VMにフラグがあればいいはず。環境といっしょにframe historyで管理すれば・・
 * stackの中身をやっぱりdequeにする
-* native funcをinterpreted funcと別の型にしてconstで常に扱えるようにし、バイナリに仕込みやすくする
-    * builtin用関数群をconstexprで表現できないといけない
 * 型名の命名規約を統一する
 * gcov対応
 * undefined/uninitialized な値の初期化をサボる
@@ -62,6 +59,3 @@
 * やっぱり-Wswitch-enumをやめる？
 * 実行時に使うシンボルは毎回internするんじゃなくて、どこかglobalなところに初期化時に置く
     * シンボルテーブルの初期化時に与えたり・・
-* stack取り出しtemplateを、iterator使用に書き換え
-* symbolのコードをまとめる
-    * デフォルトコンストラクタをtrivialにしちゃう
