@@ -59,3 +59,8 @@
 * やっぱり-Wswitch-enumをやめる？
 * 実行時に使うシンボルは毎回internするんじゃなくて、どこかglobalなところに初期化時に置く
     * シンボルテーブルの初期化時に与えたり・・
+* char-ready?
+  * 基本は、O_NONBLOCK付加→fgetc(3)→ungetc(3)→O_NONBLOCK除去
+  * unlocked_stdio を使用してスレッド競合で止まる可能性も除去しないといけない？
+    * マルチスレッドをサポートするなら、だが
+    * ftrylockfile(3)
