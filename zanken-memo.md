@@ -29,13 +29,13 @@
         * 組み込み関数とかで設定できるように
         * arginfo parserを後々拡張
 * builtin_whole のようなファイルを作って、色々まとめる。
-* testコードでの 文字列からread/evaledした状態への変換について、ユーザ定義リテラルを使う。
-    * 文字列からstring/symbolのどっちにするかで使ってもいいかも
 
 # gcc 4.7
 * non-static initializer を適用
     * Function::Arginfo など
 * delegate constructor
+* testコードでの 文字列からread/evaledした状態への変換について、ユーザ定義リテラルを使う。
+    * 文字列からstring/symbolのどっちにするかで使ってもいいかも
 
 # 優先度低
 * std::string排除計画。
@@ -58,6 +58,7 @@
 * gcov対応
 * undefined/uninitialized な値の初期化をサボる
 * autoconfでfmemopenまわりを判定して代わりのコードを入れられるように
+* autoconf で __cplusplus を見てC++0xコンパイラ判定
 * このwikiをorg-modeにする
 * -Winlineつけてコードサイズを調整
 * やっぱり-Wswitch-enumをやめる？
@@ -71,3 +72,5 @@
     * ftrylockfile(3)
 * ungetc + fflush() ????
   * 未定義の動作だが、Linuxではungetc()の成功率を上げられる？
+* cons list を C++ iterator で回せるように
+  * proper list かどうかはユーザ頑張れ方針でいいか
