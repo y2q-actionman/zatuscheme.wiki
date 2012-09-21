@@ -69,3 +69,5 @@
   * unlocked_stdio を使用してスレッド競合で止まる可能性も除去しないといけない？
     * マルチスレッドをサポートするなら、だが
     * ftrylockfile(3)
+* ungetc + fflush() ????
+  * 未定義の動作だが、Linuxではungetc()の成功率を上げられる？
