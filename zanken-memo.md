@@ -1,7 +1,9 @@
-
 # important
 * 構文実装
     * native macroを使う
+    * do実装
+        * named letへの変換(interpreted?)
+        * named letは、先にframe積んでset!するのを足せば終わる
 * traditional macro
     * lambda 構文みたいに macro-function 構文とか
     * defmacro は (define hoge (macro-function ()) に展開されればよい
@@ -27,6 +29,8 @@
         * 組み込み関数とかで設定できるように
         * arginfo parserを後々拡張
 * builtin_whole のようなファイルを作って、色々まとめる。
+* testコードでの 文字列からread/evaledした状態への変換について、ユーザ定義リテラルを使う。
+    * 文字列からstring/symbolのどっちにするかで使ってもいいかも
 
 # gcc 4.7
 * non-static initializer を適用
