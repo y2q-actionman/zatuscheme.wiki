@@ -76,3 +76,4 @@
   * proper list かどうかはユーザ頑張れ方針でいいか
 * function_traits的なものを使った簡単な組み込み関数実装
 * R5RSの例に沿った数の実装
+* replをevalで扱う
