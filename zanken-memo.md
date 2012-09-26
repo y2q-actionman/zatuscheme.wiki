@@ -74,3 +74,5 @@
   * 未定義の動作だが、Linuxではungetc()の成功率を上げられる？
 * cons list を C++ iterator で回せるように
   * proper list かどうかはユーザ頑張れ方針でいいか
+* function_traits的なものを使った簡単な組み込み関数実装
+* R5RSの例に沿った数の実装
