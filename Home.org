@@ -1,0 +1,6 @@
+Welcome to the zatuscheme wiki!
+
+- [[https://github.com/y2q-actionman/zatuscheme/wiki/zanken-memo][zanken memo]]
+- [[https://github.com/y2q-actionman/zatuscheme/wiki/done-list][done list]]
+- [[https://github.com/y2q-actionman/zatuscheme/wiki/vm-describe][vm describe]]
+
