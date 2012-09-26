@@ -17,6 +17,7 @@
     * 今の VM::set が、失敗した時に local_set に落とすのが間違っている
     * あと名前変えよう
 * #\<文字> では、次に来るのは明確にdelimiterでないといけない・・というルールがある
+    * あと、文字名指定は case-insensitive
 
 # cleanup
 * evalの式解析でnullpを使っていく
