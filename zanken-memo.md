@@ -53,6 +53,9 @@
         * lambdaが出来なかった: 捨てていい
         * lambdaが出来た: その上の環境まで全部捨てられなくなる
     * VMにフラグがあればいいはず。環境といっしょにframe historyで管理すれば・・
+    * 環境のchainをshared_ptr<>なんかで扱う手も
+        * Envの再定義が必要
+        * multithreading には適しているはず
 * stackの中身をやっぱりdequeにする
 * 型名の命名規約を統一する
 * gcov対応
