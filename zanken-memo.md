@@ -16,7 +16,7 @@
 * set! は unbound な所に入れようとするとエラーを吐かないといけない
     * 今の VM::set が、失敗した時に local_set に落とすのが間違っている
     * あと名前変えよう
-* #\<文字> では、明確にdelimiterでないといけない・・というルールがある
+* #\<文字> では、次に来るのは明確にdelimiterでないといけない・・というルールがある
 
 # cleanup
 * evalの式解析でnullpを使っていく
@@ -33,6 +33,8 @@
         * 組み込み関数とかで設定できるように
         * arginfo parserを後々拡張
 * builtin_whole のようなファイルを作って、色々まとめる。
+    * ジャンル毎に分割
+    * eval.cc も syntax とかの名前で
 
 # gcc 4.7
 * non-static initializer を適用
@@ -84,3 +86,5 @@
 * function_traits的なものを使った簡単な組み込み関数実装
 * R5RSの例に沿った数の実装
 * replをevalで扱う
+* wchar_t 化
+* (どうせ)文字の大小無視比較は環境依存
