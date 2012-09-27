@@ -69,7 +69,6 @@
 ** undefined/uninitialized な値の初期化をサボる
 ** autoconfでfmemopenまわりを判定して代わりのコードを入れられるように
 ** autoconf で __cplusplus を見てC++0xコンパイラ判定
-** このwikiをorg-modeにする
 ** -Winlineつけてコードサイズを調整
 ** やっぱり-Wswitch-enumをやめる？
 ** 実行時に使うシンボルは毎回internするんじゃなくて、どこかglobalなところに初期化時に置く
