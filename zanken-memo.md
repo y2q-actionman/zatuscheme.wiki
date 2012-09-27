@@ -13,6 +13,11 @@
 * 数値操作
     * 基本的には破壊的な変更をするメンバ関数で実装
     * "+=" 的なものだけ用意
+* set! は unbound な所に入れようとするとエラーを吐かないといけない
+    * 今の VM::set が、失敗した時に local_set に落とすのが間違っている
+    * あと名前変えよう
+* #\<文字> では、次に来るのは明確にdelimiterでないといけない・・というルールがある
+    * あと、文字名指定は case-insensitive
 
 # cleanup
 * evalの式解析でnullpを使っていく
@@ -29,6 +34,8 @@
         * 組み込み関数とかで設定できるように
         * arginfo parserを後々拡張
 * builtin_whole のようなファイルを作って、色々まとめる。
+    * ジャンル毎に分割
+    * eval.cc も syntax とかの名前で
 
 # gcc 4.7
 * non-static initializer を適用
@@ -53,6 +60,9 @@
         * lambdaが出来なかった: 捨てていい
         * lambdaが出来た: その上の環境まで全部捨てられなくなる
     * VMにフラグがあればいいはず。環境といっしょにframe historyで管理すれば・・
+    * 環境のchainをshared_ptr<>なんかで扱う手も
+        * Envの再定義が必要
+        * multithreading には適しているはず
 * stackの中身をやっぱりdequeにする
 * 型名の命名規約を統一する
 * gcov対応
@@ -76,3 +86,6 @@
   * proper list かどうかはユーザ頑張れ方針でいいか
 * function_traits的なものを使った簡単な組み込み関数実装
 * R5RSの例に沿った数の実装
+* replをevalで扱う
+* wchar_t 化
+* (どうせ)文字の大小無視比較は環境依存
