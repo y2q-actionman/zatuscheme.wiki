@@ -36,6 +36,9 @@
 ** builtin_whole のようなファイルを作って、色々まとめる。
    - ジャンル毎に分割
    - eval.cc も syntax とかの名前で
+** ArgInfo に Calling も入れる
+   - もう ProcInfo とかに改名
+   - bitset として size 低減を狙う。
 
 * gcc 4.7
 ** non-static initializer を適用
