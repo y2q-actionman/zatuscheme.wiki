@@ -34,6 +34,8 @@
 ** ArgInfo に Calling も入れる
    - もう ProcInfo とかに改名
    - bitset として size 低減を狙う。
+   - さらに、NativeFuncなら多くのProcInfo構造を共有できるはず
+     predefined な構造体へのポインタのみにする
 
 * gcc 4.7
 ** non-static initializer を適用
