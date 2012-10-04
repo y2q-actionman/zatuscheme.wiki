@@ -14,6 +14,10 @@
    - 今の VM::set が、失敗した時に local_set に落とすのが間違っている
    - あと名前変えよう
 
+** Portの実装
+   - close済みportのために絶対必要っぽい
+   - あと、string output port の理想的な実装のため
+   - readの行番号?
 * cleanup
 ** evalの式解析でnullpを使っていく
 ** Lisp_ptrはexplicit外していいかも
