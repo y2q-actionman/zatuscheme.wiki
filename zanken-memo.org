@@ -44,6 +44,9 @@
 
 ** builtin_numberからnumberに一部移転
    accumulateはたぶん破壊的変更するoperationを入れてまかせた方が速い。
+** Portをc++ stremにする
+   FILE* 作戦は色々と無茶が出てきたので、もはやC++ streamの方が
+   コードが減るかもしれない
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
