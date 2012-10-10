@@ -14,10 +14,6 @@
    - call/cc
    - dynamic-wind
 
-** Portの実装
-   - close済みportのために絶対必要っぽい
-   - あと、string output port の理想的な実装のため
-   - readの行番号?
 * cleanup
 ** evalの式解析でnullpを使っていく
 ** 組み込みマクロ expand-define で関数定義のdefineを展開する
