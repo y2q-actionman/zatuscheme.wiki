@@ -1,5 +1,13 @@
 new->old順
 
+- <2012-10-09 日> set! は unbound な所に入れようとするとエラーを吐かないといけない
+   - 今の VM::set が、失敗した時に local_set に落とすのが間違っている
+- <2012-10-03 Wed> ArgInfo に Calling も入れる
+   - もう ProcInfo とかに改名
+   - これ以上太るようなら、フラグをbitfield化
+   - もっといくなら、例えば、NativeFuncのProcInfoを共有
+     predefined な構造体へのポインタのみにする
+   -- サイズが(ポインタに比べて)かなり大きくなったらの話
 - <2012-10-02 火> is_sorted の無茶な使いっぷりをどうにかする
   代替実装を手書き。バイナリサイズは犠牲に。
 - <2012-10-02 火> lambdaが作られなかった場合の環境をきちんとdelete
@@ -12,13 +20,17 @@ new->old順
   - 文字名指定は case-insensitive
 - <2012-10-02 火> 数値操作
   有理数以外
+- <2012-10-01 Mon> builtin_whole のようなファイルを作って、色々まとめる。
 - <2012-09-27 木> このwikiをorg-modeにする
+- <2012-08-31 Fri> Lisp_ptrはexplicit外していいかも
 - <2012-07-19 > symbol, symtableのコードをまとめる
 - <2012-07-19 > VM内部に触るインターフェースが不均一
     - 直のフィールドアクセスに置き替え
 - <2012-07-09 > stack取り出しtemplateを、iterator使用に書き換え
     - 両方のインターフェースを残している
 - <2012-07-09 > native funcをinterpreted funcと別の型にしてconstで常に扱えるようにし、バイナリに仕込みやすくする
+- <2012-06-27 Wed>  quasiquoteの引数回収の仕組みを、同等のnative callと同じにしてソースを減らしたい
+- <2012-06-20 Wed> whole function, whole macro
 - <2012-06-19 > define は local set じゃないとまずい
 - <2012-06-19 > VM_op を関数ポインタにしちゃう
 - <2012-06-09 > symbolにkeywordか否かの判定結果をあらかじめ持たしてしまおう
