@@ -14,6 +14,10 @@
    - call/cc
    - dynamic-wind
 
+** Portの実装
+   - close済みportのために絶対必要っぽい
+   - あと、string output port の理想的な実装のため
+   - readの行番号?
 * cleanup
 ** evalの式解析でnullpを使っていく
 ** 組み込みマクロ expand-define で関数定義のdefineを展開する
@@ -26,6 +30,11 @@
    -- arginfo parserを後々拡張
 ** set! の名前変えよう
 
+** builtin_numberからnumberに一部移転
+   accumulateはたぶん破壊的変更するoperationを入れてまかせた方が速い。
+** Portをc++ stremにする
+   FILE* 作戦は色々と無茶が出てきたので、もはやC++ streamの方が
+   コードが減るかもしれない
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
