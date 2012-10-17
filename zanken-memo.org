@@ -11,8 +11,8 @@
 ** R5RS macro
 ** keyword の整理
 ** のこってる組み込み制御関数
-   - call/cc
    - dynamic-wind
+** GC
 
 * cleanup
 ** evalの式解析でnullpを使っていく

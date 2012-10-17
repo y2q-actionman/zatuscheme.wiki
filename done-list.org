@@ -1,5 +1,6 @@
 new->old順
 
+- <2012-10-17 水> call/cc
 - <2012-10-09 日> set! は unbound な所に入れようとするとエラーを吐かないといけない
    - 今の VM::set が、失敗した時に local_set に落とすのが間違っている
 - <2012-10-03 Wed> ArgInfo に Calling も入れる
