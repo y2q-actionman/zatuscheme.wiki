@@ -31,6 +31,9 @@
 ** Portをc++ stremにする
    FILE* 作戦は色々と無茶が出てきたので、もはやC++ streamの方が
    コードが減るかもしれない
+** 実行時例外をC++ exceptionに
+   もはやこの方が楽かも
+   あと、引数チェックについて毎回チェックコード入れるのとの兼ね合い
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
