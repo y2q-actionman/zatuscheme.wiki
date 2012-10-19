@@ -4,6 +4,110 @@
   - env chain
   - return register
 
+* <2012-10-19 金> 新実装計画
+** 全展開しないbegin
+** 関数呼出
+   0. start
+      - ret :: [?]
+      - code :: ['(func a b)]
+      - stack :: []
+
+   1. (func 1 2)を評価 (eval())
+      - ret :: [?]
+      - code :: [func <VM-op-call>]
+      - stack :: ['(func a b)]
+
+   2. func を評価 (eval())
+      - ret :: [<funcの実体>]
+      - code :: [<VM-op-call>]
+      - stack :: ['(func a b)]
+
+   3. <VM-op-call>を評価 (vm_op_call())
+      ret を Procedure として取り出す。
+      Procedure.type() によって分岐
+
+      - function (function_call())
+         引数が一個以上あったので、arg-pushを置いた。
+         - ret :: [?]
+         - code :: ['a <VM-op-arg-push> '(b) <VM-argcount 1> <VM-op-proc-enter> <funcの実体>]
+         - stack :: []
+         このあとはこれについて記述
+
+         引数なしなら、これで即enterへ
+         - ret :: [?]
+         - code :: [<VM-op-proc-enter> <funcの実体>]
+         - stack :: [<VM-argcount 0>]
+
+         let* のときは、<VM-op-arg-push-and-set>を置く。
+         引数の移動と、環境へのpushも行う。
+
+      - macro (macro_call())
+         未評価で値を移動するだけ
+         - ret :: [?]
+         - code :: [<VM-op-proc-enter> <funcの実体> <VM-op-macro-call>]
+         - stack :: [<VM-argcount 2> 'b 'a]
+
+      - whole-function (whole_function_call())
+         - ret :: [?]
+         - code :: [<VM-op-proc-enter> <funcの実体>]
+         - stack :: [<VM-argcount 1> '(func a b)]
+
+      - whole-macro (whole_macro_call())
+         - ret :: [?]
+         - code :: [<VM-op-proc-enter> <funcの実体> <VM-op-macro-call>]
+         - stack :: [<VM-argcount 1> '(func a b)]
+      
+      <VM-op-macro-call> は、ret を code の先頭に移す。
+      -> 展開済結果をもう一度評価
+
+   4. aを評価
+      - ret :: [<Aの値>]
+      - code :: [<VM-op-arg-push> '(b) <VM-argcount 1> <VM-op-proc-enter> <funcの実体>]
+      - stack :: []
+
+   5. <VM-op-arg-push>を評価
+      1. ret を stack に移す
+      2. codeの次がnilでないので、次の car を code に積む。
+         cdrはnilなので、削除
+      3. argcount++
+
+      - ret :: []
+      - code :: ['b <VM-argcount 2> <VM-op-proc-enter> <funcの実体>]
+      - stack :: [<Aの値>]
+
+   6. bを評価
+      - ret :: [<Bの値>]
+      - code :: [<VM-argcount 2> <VM-op-proc-enter> <funcの実体>]
+      - stack :: [<Aの値>]
+
+   8. <VM-argcount>を評価 (eval())
+      単純に移動する。
+      - ret :: [<Bの値>]
+      - code :: [<VM-op-proc-enter> <funcの実体>]
+      - stack :: [<VM-argcount 2> <Bの値> <Aの値>]
+
+   9. <VM-op-call>を評価 (vm_op_call())
+      funcの実体の型 によって分岐
+
+      - interpreted
+        環境を積む。(関数のclosureに繋った新しい環境をつくる)
+        引数を環境localにset!
+        関数の実行コードを code に展開
+
+        - ret :: [?]
+        - code :: [code群... <VM-op-leave-frame>]
+        - stack :: []
+
+        <VM-op-leave-frame>は、積まれた環境を捨てる。
+
+      - native
+        その関数を呼ぶ。
+
+      - continuation
+        VMを置き換える。
+        呼び出された引数を ret に入れる。
+
+
 * 処理 [2012-07-02 月]
   1. S式をcodesに積んだところからスタート
   2. `(let ((code (pop codes))) (case (tag code) ...))`
