@@ -6,6 +6,15 @@
 
 * <2012-10-19 金> 新実装計画
 ** 全展開しないbegin
+   (eval '(begin a b c))をするとして, code stackの様子
+
+   1. ['a <VM-op-begin> '(b c)]
+   2. [<VM-op-begin> '(b c)]
+   3. ['b <VM-op-begin> '(c)]
+   4. [<VM-op-begin> '(c)]
+   5. ['c]
+   6. []
+
 ** 関数呼出
    0. start
       - ret :: [?]
