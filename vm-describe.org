@@ -36,19 +36,15 @@
       Procedure.type() によって分岐
 
       - function (function_call())
-         引数が一個以上あったので、arg-pushを置いた。
-         - ret :: [?]
-         - code :: ['a <VM-op-arg-push> '(b) <VM-argcount 1> <VM-op-proc-enter> <funcの実体>]
-         - stack :: []
-         このあとはこれについて記述
+        - ret :: [?]
+        - code :: ['a <VM-op-arg-push> <VM-argcount 0> '(a b) <VM-op-proc-enter> <funcの実体>]
+        - stack :: []
 
-         引数なしなら、これで即enterへ
-         - ret :: [?]
-         - code :: [<VM-op-proc-enter> <funcの実体>]
-         - stack :: [<VM-argcount 0>]
+        とにかく stack top に引数listのcarを置く。
+        引数の先頭 == 評価待ち / 先程評価された値
 
-         let* のときは、<VM-op-arg-push-and-set>を置く。
-         引数の移動と、環境へのpushも行う。
+        let* のときは、<VM-op-arg-push-and-set>を置く。
+        引数の移動と、環境へのpushも行う。
 
       - macro (macro_call())
          未評価で値を移動するだけ
@@ -71,27 +67,44 @@
 
    4. aを評価
       - ret :: [<Aの値>]
-      - code :: [<VM-op-arg-push> '(b) <VM-argcount 1> <VM-op-proc-enter> <funcの実体>]
+      - code :: [<VM-op-arg-push> <VM-argcount 0> '(a b) <VM-op-proc-enter> <funcの実体>]
       - stack :: []
 
    5. <VM-op-arg-push>を評価
+      引数リストがnilでないので、以下の挙動
       1. ret を stack に移す
-      2. codeの次がnilでないので、次の car を code に積む。
-         cdrはnilなので、削除
-      3. argcount++
+      2. argcount++
+      3. 引数の次の car を code に積む。
+      4. 引数リストをめくる
 
       - ret :: []
-      - code :: ['b <VM-argcount 2> <VM-op-proc-enter> <funcの実体>]
+      - code :: ['b <VM-op-arg-push> <VM-argcount 1> '(b) <VM-op-proc-enter> <funcの実体>]
       - stack :: [<Aの値>]
 
    6. bを評価
       - ret :: [<Bの値>]
-      - code :: [<VM-argcount 2> <VM-op-proc-enter> <funcの実体>]
+      - code :: [<VM-op-arg-push> <VM-argcount 1> '(b) <VM-op-proc-enter> <funcの実体>]
       - stack :: [<Aの値>]
 
-   8. <VM-argcount>を評価 (eval())
-      単純に移動する。
-      - ret :: [<Bの値>]
+   7. <VM-op-arg-push>を評価
+      引数リストがnilでない場合の挙動
+
+      - ret :: []
+      - code :: ['() <VM-op-arg-push> <VM-argcount 2> '() <VM-op-proc-enter> <funcの実体>]
+      - stack :: [<Bの値> <Aの値>]
+
+   8. nilを評価
+      - ret :: [nil]
+      - code :: [<VM-op-arg-push> <VM-argcount 2> '() <VM-op-proc-enter> <funcの実体>]
+      - stack :: [<Bの値> <Aの値>]
+
+   9. <VM-op-arg-push>を評価
+      引数リストがnilでなので、以下の挙動
+      1. argcount を移動
+      2. code スタックを掃除
+         二要素pop
+
+      - ret :: []
       - code :: [<VM-op-proc-enter> <funcの実体>]
       - stack :: [<VM-argcount 2> <Bの値> <Aの値>]
 
