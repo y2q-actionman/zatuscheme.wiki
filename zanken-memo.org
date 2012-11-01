@@ -2,8 +2,8 @@
 ** 構文実装
    - native macroを使う
    - do実装
-   -- named letへの変換(interpreted?)
-   -- named letは、先にframe積んでset!するのを足せば終わる
+     - named letへの変換(interpreted?)
+     - named letは、先にframe積んでset!するのを足せば終わる
 ** traditional macro
    - lambda 構文みたいに macro-function 構文とか
    - defmacro は (define hoge (macro-function ()) に展開されればよい
@@ -20,10 +20,10 @@
 ** 効率的な組み込みマクロのため、&whole パラメータを実装する
    - 関数呼び出しでも常に入ってくる実装になりそうだが・・
    - functionもmacroもwholeやるなら、どっちにもデフォルトの機能としてwholeのせちゃうのがいいか？
-   -- 引数を0個にして余計に積まないように、そんなにひどい効率悪化にはならないはず
+     - 引数を0個にして余計に積まないように、そんなにひどい効率悪化にはならないはず
    - wholeパラメータ名をarginfoに置く。nullならwholeをbindしなければよい
-   -- 組み込み関数とかで設定できるように
-   -- arginfo parserを後々拡張
+     - 組み込み関数とかで設定できるように
+     - arginfo parserを後々拡張
 ** set! の名前変えよう
 
 ** builtin_numberからnumberに一部移転
@@ -38,6 +38,9 @@
    whole functionに統合
 ** eval(): defaultでpopする動作をあらためる
    同じものを積みなおすvm-opがいくつかあるため
+** let実装
+    letのbinding listをそのまま解釈するようなvm-opを作れば、組み変えの手間がない?
+
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
