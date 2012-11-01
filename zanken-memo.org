@@ -4,6 +4,7 @@
    - do実装
      - named letへの変換(interpreted?)
      - named letは、先にframe積んでset!するのを足せば終わる
+   - let* を *素直に* 実装する
 ** traditional macro
    - lambda 構文みたいに macro-function 構文とか
    - defmacro は (define hoge (macro-function ()) に展開されればよい
