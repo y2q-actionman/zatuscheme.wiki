@@ -38,6 +38,8 @@
    whole functionに統合
 ** eval(): defaultでpopする動作をあらためる
    同じものを積みなおすvm-opがいくつかあるため
+** 組み込みinterpreted関数の定義法をloadじゃないように
+   IProcを作りにいこう
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
