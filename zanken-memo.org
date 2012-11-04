@@ -1,10 +1,4 @@
 * important
-** 構文実装
-   - native macroを使う
-   - do実装
-     - named letへの変換(interpreted?)
-     - named letは、先にframe積んでset!するのを足せば終わる
-   - let* を *素直に* 実装する
 ** traditional macro
    - lambda 構文みたいに macro-function 構文とか
    - defmacro は (define hoge (macro-function ()) に展開されればよい
@@ -35,8 +29,6 @@
 ** 実行時例外をC++ exceptionに
    もはやこの方が楽かも
    あと、引数チェックについて毎回チェックコード入れるのとの兼ね合い
-** whole macro を除去
-   whole functionに統合
 ** eval(): defaultでpopする動作をあらためる
    同じものを積みなおすvm-opがいくつかあるため
 ** 組み込みinterpreted関数の定義法をloadじゃないように
@@ -55,14 +47,6 @@
 ** std::string排除計画。
 ** inline関数はヘッダでinline宣言しとく
 ** デバッグ関数に attribute cold を付けて回る遊び
-** 全ての評価式を一気にcode stackに入れる必要はない
-   - 評価式 -> VM命令 -> 残り評価式 -> ...  と持っておくとか
-   - 一端逆順に全部取り出す begin 対策として・・
-   - -lazy expand- とでも呼ぶか
-** VM stackの内部vectorを見せちゃって、任意に書き換えられるように
-   - quasiauote とかの効率化
-   - 引数とりだしも楽に？
-** stackの中身をやっぱりdequeにする
 ** 型名の命名規約を統一する
 ** gcov対応
 ** undefined/uninitialized な値の初期化をサボる
@@ -84,15 +68,11 @@
    - proper list かどうかはユーザ頑張れ方針でいいか
 ** function_traits的なものを使った簡単な組み込み関数実装
 ** R5RSの例に沿った数の実装
-** replをevalで扱う
 ** wchar_t 化
    R6RSを觀ると、Unicode対応のために char32_t にしていくのもいいかもしれんが
    (char32_t が UTF-32 の文字だとは、規格で決まっていないのであれだけど)
 ** (どうせ)文字の大小無視比較は環境依存
 ** 大文字にするか小文字にするかは C macro か何かで切り替え
-** stackで引数を渡すときに、その引数の数も渡す。
-   - 失なわれるのはもったいない
-   - stackの任意位置書き換えが必要
 
 * multithread
   delay を 使うと thread が立ったら楽しい

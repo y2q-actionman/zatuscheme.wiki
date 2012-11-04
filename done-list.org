@@ -1,6 +1,14 @@
 new->old順
 
+- <2012-11-02 Fri> replをevalで扱う
+- <2012-11-02 Fri> stackで引数を渡すときに、その引数の数も渡す。
+  - 全ての評価式を一気にcode stackに入れず、逐次展開
+- <2012-11-02 Fri> whole-macro を除去。whole functionに統合。
+- <2012-11-02 Fri> let* を *素直に* 実装する
+- <2012-11-02 Fri> do実装(色々な修正も含めて動作可能に)
+- <2012-10-17 水> VM stackの内部vectorを見せちゃって、任意に書き換えられるように
 - <2012-10-17 水> call/cc
+- <2012-10-16 Tue> stackの中身をやっぱりdequeにする
 - <2012-10-09 日> set! は unbound な所に入れようとするとエラーを吐かないといけない
    - 今の VM::set が、失敗した時に local_set に落とすのが間違っている
 - <2012-10-03 Wed> ArgInfo に Calling も入れる
