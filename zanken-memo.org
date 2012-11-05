@@ -5,8 +5,6 @@
    - もしくは function->macro! とか・・
 ** R5RS macro
 ** keyword の整理
-** のこってる組み込み制御関数
-   - dynamic-wind
 ** のこってる関数
    - member
    - assoc
