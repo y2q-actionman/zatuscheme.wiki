@@ -1,4 +1,7 @@
-* important
+* 優先度高
+** publish
+   autoconfで/usr/localに置けるように
+
 ** R5RS macro
 ** のこってる関数
    - rationalize
