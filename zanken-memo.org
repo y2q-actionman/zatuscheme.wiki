@@ -1,10 +1,5 @@
 * important
-** traditional macro
-   - lambda 構文みたいに macro-function 構文とか
-   - defmacro は (define hoge (macro-function ()) に展開されればよい
-   - もしくは function->macro! とか・・
 ** R5RS macro
-** keyword の整理
 ** のこってる関数
    - member
    - assoc
@@ -15,6 +10,11 @@
 ** GC
 
 * cleanup
+** traditional macro
+   - lambda 構文みたいに macro-function 構文とか
+   - defmacro は (define hoge (macro-function ()) に展開されればよい
+   - もしくは function->macro! とか・・
+** keyword の整理
 ** evalの式解析でnullpを使っていく
 ** 組み込みマクロ expand-define で関数定義のdefineを展開する
 ** 効率的な組み込みマクロのため、&whole パラメータを実装する
@@ -45,6 +45,9 @@
 
 ** leave_frame のところに戻り先envを置く。
    vm env_stack の排除
+** growlist構造体
+   consのケツにpushしていくのを、ちゃんとまとめる。
+   
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
