@@ -1,6 +1,7 @@
 * important
 ** R5RS macro
 ** のこってる関数
+   - rationalize
 ** GC
 
 * cleanup
