@@ -1,12 +1,6 @@
 * important
 ** R5RS macro
 ** のこってる関数
-   - member
-   - assoc
-   - map
-   - for-each
-   - call-with-[in|out]put-file
-   - with-[in|out]put-[from|to]-file
 ** GC
 
 * cleanup
