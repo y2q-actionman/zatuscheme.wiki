@@ -6,6 +6,7 @@
 ** のこってる関数
    - rationalize
 ** GC
+** integer overflow 対策
 
 * cleanup
 ** traditional macro
