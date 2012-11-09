@@ -1,3 +1,5 @@
+;; -*- mode: org; coding: utf-8 -*-
+
 * 優先度高
 ** publish
    autoconfで/usr/localに置けるように

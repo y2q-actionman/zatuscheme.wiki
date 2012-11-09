@@ -1,3 +1,5 @@
+;; -*- mode: org; coding: utf-8 -*-
+
 new->old順
 
 - <2012-11-06 火> dynamic-wind

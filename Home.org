@@ -1,3 +1,5 @@
+;; -*- mode: org; coding: utf-8 -*-
+
 Welcome to the zatuscheme wiki!
 
 - [[https://github.com/y2q-actionman/zatuscheme/wiki/release_alpha1][alpha-201211xx release note]]
