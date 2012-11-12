@@ -23,6 +23,7 @@
   少なくとも以下の点が *R5RS 非準拠* です：
   - マクロがない。
   - rationalize 手続きが動かない。
+  - char-ready? 手続きがない。
   - case構文で => が使えない。
   - 巨大な整数を扱えない。integer overflowしても気付かない。
 
@@ -69,3 +70,4 @@
    - 仕込んであるschemeコードは user-defined literalで
    - delay手続きを使うと、C++11 の future が走ってマルチスレッドな感じ
      に。
+   - 古いLispの変な関数を入れて遊ぶ。
