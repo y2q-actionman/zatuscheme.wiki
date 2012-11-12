@@ -2,5 +2,5 @@
 
 Welcome to the zatuscheme wiki!
 
-- [[https://github.com/y2q-actionman/zatuscheme/wiki/release_alpha1][alpha-201211xx release note]]
+- [[https://github.com/y2q-actionman/zatuscheme/wiki/release_alpha_1][alpha-201211xx release note]]
 
