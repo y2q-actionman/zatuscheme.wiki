@@ -7,6 +7,7 @@
 ** R5RS macro
 ** のこってる関数
    - rationalize
+   - char-ready?
 ** GC
 ** integer overflow 対策
 
@@ -46,8 +47,6 @@
 
 ** leave_frame のところに戻り先envを置く。
    vm env_stack の排除
-** growlist構造体
-   consのケツにpushしていくのを、ちゃんとまとめる。
    
 * gcc 4.7
 ** non-static initializer を適用
