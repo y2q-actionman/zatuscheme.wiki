@@ -2,6 +2,9 @@
 
 new->old順
 
+- <2012-11-14 水> growlist構造体
+
+* alpha.1
 - <2012-11-06 火> dynamic-wind
 - <2012-11-02 Fri> replをevalで扱う
 - <2012-11-02 Fri> stackで引数を渡すときに、その引数の数も渡す。

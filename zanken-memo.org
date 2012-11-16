@@ -7,7 +7,9 @@
 ** R5RS macro
 ** のこってる関数
    - rationalize
+   - char-ready?
 ** GC
+** integer overflow 対策
 
 * cleanup
 ** traditional macro
@@ -45,8 +47,6 @@
 
 ** leave_frame のところに戻り先envを置く。
    vm env_stack の排除
-** growlist構造体
-   consのケツにpushしていくのを、ちゃんとまとめる。
 ** typemap
 #+BEGIN_EXAMPLE
 template<typename EnumType>
