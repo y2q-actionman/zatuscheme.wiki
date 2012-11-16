@@ -47,6 +47,14 @@
    vm env_stack の排除
 ** growlist構造体
    consのケツにpushしていくのを、ちゃんとまとめる。
+** typemap
+#+BEGIN_EXAMPLE
+template<typename EnumType>
+struct typemap{
+  template<EnumType e> struct to_type;
+  template<typename T> EnumType to_tag();
+}
+#+END_EXAMPLE
    
 * gcc 4.7
 ** non-static initializer を適用
