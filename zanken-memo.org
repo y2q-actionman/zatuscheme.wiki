@@ -11,6 +11,9 @@
 ** GC
 ** integer overflow 対策
 
+** constness support
+   - Lisp_ptr にフラグいっこいれる
+     
 * cleanup
 ** traditional macro
    - lambda 構文みたいに macro-function 構文とか
@@ -56,6 +59,7 @@ struct typemap{
 }
 #+END_EXAMPLE
    
+** エラー処理クラスなどをまとめる
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
@@ -96,3 +100,9 @@ struct typemap{
 
 * multithread
   delay を 使うと thread が立ったら楽しい
+* debuggability
+** 例外でぶっ飛ぶときに、引数情報、関数情報をどうするか
+   1. ギリギリまでpopしない。stack tracerが頑張る。
+   2. 例外クラスに入れる。
+
+     
