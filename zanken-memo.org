@@ -60,6 +60,8 @@ struct typemap{
 #+END_EXAMPLE
    
 ** エラー処理クラスなどをまとめる
+** release package は downloads におく
+   - autotoolsスクリプトをrevert
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
