@@ -62,6 +62,9 @@ struct typemap{
 ** エラー処理クラスなどをまとめる
 ** release package は downloads におく
    - autotoolsスクリプトをrevert
+** nprocedure の型を =Lisp_ptr (*)(void)= に
+** number parserのエラーハンドリングが冗長
+   
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
