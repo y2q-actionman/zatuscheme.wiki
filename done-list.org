@@ -1,6 +1,16 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 new->old順
+- <2012-11-28 水> 色々せいり
+  - typemap
+  - Portをc++ stremにする
+  - 古い項目
+    - &whole パラメータを実装する
+    - 組み込みマクロ expand-define で関数定義のdefineを展開する
+    - evalの式解析でnullpを使っていく
+    - publish with autotools
+    - ungetc + fflush() ????
+    - autoconfでfmemopenまわりを判定して代わりのコードを入れられるように
 
 - <2012-11-14 水> growlist構造体
 

@@ -1,9 +1,6 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 * 優先度高
-** publish
-   autoconfで/usr/localに置けるように
-
 ** R5RS macro
 ** のこってる関数
    - rationalize
@@ -20,22 +17,10 @@
    - defmacro は (define hoge (macro-function ()) に展開されればよい
    - もしくは function->macro! とか・・
 ** keyword の整理
-** evalの式解析でnullpを使っていく
-** 組み込みマクロ expand-define で関数定義のdefineを展開する
-** 効率的な組み込みマクロのため、&whole パラメータを実装する
-   - 関数呼び出しでも常に入ってくる実装になりそうだが・・
-   - functionもmacroもwholeやるなら、どっちにもデフォルトの機能としてwholeのせちゃうのがいいか？
-     - 引数を0個にして余計に積まないように、そんなにひどい効率悪化にはならないはず
-   - wholeパラメータ名をarginfoに置く。nullならwholeをbindしなければよい
-     - 組み込み関数とかで設定できるように
-     - arginfo parserを後々拡張
 ** set! の名前変えよう
 
 ** builtin_numberからnumberに一部移転
    accumulateはたぶん破壊的変更するoperationを入れてまかせた方が速い。
-** Portをc++ stremにする
-   FILE* 作戦は色々と無茶が出てきたので、もはやC++ streamの方が
-   コードが減るかもしれない
 ** 実行時例外をC++ exceptionに
    もはやこの方が楽かも
    あと、引数チェックについて毎回チェックコード入れるのとの兼ね合い
@@ -51,15 +36,6 @@
 
 ** leave_frame のところに戻り先envを置く。
    vm env_stack の排除
-** typemap
-#+BEGIN_EXAMPLE
-template<typename EnumType>
-struct typemap{
-  template<EnumType e> struct to_type;
-  template<typename T> EnumType to_tag();
-}
-#+END_EXAMPLE
-   
 ** エラー処理クラスなどをまとめる
 ** release package は downloads におく
    - autotoolsスクリプトをrevert
@@ -81,7 +57,6 @@ struct typemap{
 ** 型名の命名規約を統一する
 ** gcov対応
 ** undefined/uninitialized な値の初期化をサボる
-** autoconfでfmemopenまわりを判定して代わりのコードを入れられるように
 ** autoconf で __cplusplus を見てC++0xコンパイラ判定
 ** -Winlineつけてコードサイズを調整
 ** やっぱり-Wswitch-enumをやめる？
@@ -93,8 +68,6 @@ struct typemap{
    - unlocked_stdio を使用してスレッド競合で止まる可能性も除去しないといけない？
    -- マルチスレッドをサポートするなら、だが
    -- ftrylockfile(3)
-** ungetc + fflush() ????
-   - 未定義の動作だが、Linuxではungetc()の成功率を上げられる？
 ** cons list を C++ iterator で回せるように
    - proper list かどうかはユーザ頑張れ方針でいいか
 ** function_traits的なものを使った簡単な組み込み関数実装
