@@ -36,13 +36,20 @@
 
 ** leave_frame のところに戻り先envを置く。
    vm env_stack の排除
-** エラー処理クラスなどをまとめる
+** エラー処理
+   1. Native Func の型変更とかきなおし
+      エラー時のぶっとびをサポート
+   2. SRFI-34 例外処理
+   3. warningnと例外を統一して扱う
+      restartを入れる？
 ** release package は downloads におく
    - autotoolsスクリプトをrevert
 ** nprocedure の型を =Lisp_ptr (*)(void)= に
 ** number parserのエラーハンドリングが冗長
 ** STL iterator compilant CONS
-   
+** input port, output port を別の型として、Lisp_ptrにlift
+   dynamic_cast を除去
+** EOFをまともに扱えるように
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
