@@ -45,10 +45,10 @@
 ** release package は downloads におく
    - autotoolsスクリプトをrevert
 ** nprocedure の型を =Lisp_ptr (*)(void)= に
+   そのついでに、引数の数の検査もeval()側でやりたい。
+   ZsArgs を move() して起動する・・？
+   
 ** number parserのエラーハンドリングが冗長
-** STL iterator compilant CONS
-** input port, output port を別の型として、Lisp_ptrにlift
-   dynamic_cast を除去
 ** EOFをまともに扱えるように
 * gcc 4.7
 ** non-static initializer を適用

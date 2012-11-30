@@ -1,6 +1,10 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 new->old順
+- <2012-11-30 金>
+  - STL iterator compilant CONS
+  - input port, output port を別の型として、Lisp_ptrにlift
+    dynamic_cast を除去
 - <2012-11-28 水> 色々せいり
   - typemap
   - Portをc++ stremにする
@@ -11,7 +15,6 @@ new->old順
     - publish with autotools
     - ungetc + fflush() ????
     - autoconfでfmemopenまわりを判定して代わりのコードを入れられるように
-
 - <2012-11-14 水> growlist構造体
 
 * alpha.1
