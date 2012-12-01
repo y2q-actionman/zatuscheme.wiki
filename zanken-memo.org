@@ -85,6 +85,7 @@
 ** (どうせ)文字の大小無視比較は環境依存
 ** 大文字にするか小文字にするかは C macro か何かで切り替え
 
+** vm_op_if で使うのを code stack にする
 * multithread
   delay を 使うと thread が立ったら楽しい
 * debuggability
