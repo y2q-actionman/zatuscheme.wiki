@@ -42,6 +42,7 @@
       restartを入れる？
 ** number parserのエラーハンドリングが冗長
 ** EOFをまともに扱えるように
+** whole-macro 復活?
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
