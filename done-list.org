@@ -1,13 +1,24 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 new->old順
+- <2012-12-04 火>
+  - vm_op_if で使うのを code stack にする
+  - leave_frame のところに戻り先envを置く。
+    vm env_stack の排除
+  - nprocedure の型を =Lisp_ptr (*)(void)= に
+    引数の数の検査もeval()側で
+  - cons list を C++ iterator で回せるように
+    proper list でなければ 例外
+  
 - <2012-11-30 金>
   - STL iterator compilant CONS
   - input port, output port を別の型として、Lisp_ptrにlift
     dynamic_cast を除去
+
 - <2012-11-28 水> 色々せいり
   - typemap
   - Portをc++ stremにする
+  - release package は downloads におく
   - 古い項目
     - &whole パラメータを実装する
     - 組み込みマクロ expand-define で関数定義のdefineを展開する
@@ -15,6 +26,7 @@ new->old順
     - publish with autotools
     - ungetc + fflush() ????
     - autoconfでfmemopenまわりを判定して代わりのコードを入れられるように
+
 - <2012-11-14 水> growlist構造体
 
 * alpha.1
