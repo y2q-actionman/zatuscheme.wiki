@@ -1,0 +1,531 @@
+#+TITLE: C++11を書いていたら現われたCommon Lispパターンとその実装
+#+AUTHOR: y2q-actionman
+#+DATE:   2012-12-14 金
+#+LATEX_CLASS: jsarticle
+#+LATEX_CLASS_OPTIONS: [a4j]
+#+LATEX_HEADER: \usepackage[dvipdfmx,setpagesize=false]{hyperref}
+
+この文章は、 [[http://qiita.com/advent-calendar/2012/lisp][Lisp Advent Calender 2012]] の記事として書かれました。
+
+* はじめに
+最近、C++11を使用し、R5RS準拠を目指したScheme処理系をチンタラ実装しています。
+
+https://github.com/y2q-actionman/zatuscheme
+
+ここでは、実装の過程で表われた「Common Lispで見たことがある奴」を取り上げ、それらをC++11でなんとか表現してみた過程を紹介しようと思います。
+
+
+* 前置き：このScheme実装でのcons listの表現
+R5RS Scheme は値に型が付く(動的型付け)言語なので、何でも突っこめるデータ型を用意しました。大体こんな感じです：
+
+#+BEGIN_SRC cpp
+enum class Tag { ... }; // タグ
+
+class Lisp_ptr {
+public:
+  // constructors..
+  Lisp_ptr(int);     // int型の tag を付けつつ、int を突っこむ。
+  Lisp_ptr(Cons*);   // Cons* 型の tag を付けつつ、Cons* を突っこむ。
+  Lisp_ptr(const char*); // ...
+
+  // accessor
+  Tag tag() const;     // あとはタグを見たり
+
+  template<typename T> // 指定した型で中身を取り出したり
+  T get() const;
+
+private:
+  Tag tag_;
+  union { ... };
+};
+#+END_SRC
+  
+cons cell は、この Lisp_ptr を二つ含む構造体として定義しました
+
+#+BEGIN_SRC cpp
+struct Cons {
+  Lisp_ptr car;
+  Lisp_ptr cdr;
+};
+constexpr auto NIL = static_cast<Cons*>(nullptr);
+#+END_SRC 
+ 
+この cons cell を単方向連結リストとして繋いでいくことで、cons listを表現しました。
+
+#+BEGIN_SRC cpp
+// (1) というリストの表現
+Lisp_ptr list1 = new Cons{1, NIL};
+
+// 頭に 2 を入れて (2 1)
+Lisp_ptr list2 = new Cons{2, list1};
+
+// 頭に 3 を入れて (3 2 1)
+Lisp_ptr list3 = new Cons{3, list2};
+
+// めくってみる
+for(auto p = list3;
+    p.tag() == Tag::cons && p.get<Cons*>();
+    p = p.get<Cons*>()->cdr){
+  std::cout << p.get<Cons*>()->car.get<int>() << std::endl;
+}
+// 3 2 1 が順に一行ずつ出力される
+#+END_SRC
+
+コード: https://gist.github.com/4276865
+
+ここからの内容は、この cons list を扱う色々なユーティリティの実装の話となります。
+
+* 実例1 LIST関数
+** なにが起こったか
+実装を行なっていると、「指定した内容を持つ cons list を作りたい」という場面が多々ありました。しかし、先程定義したものだけでは記法が繁雑になってしまいます。
+
+例えば、(1 2 3)の三要素を持つ cons list を作ろうとするだけで、こんな感じになってしまいます：
+#+BEGIN_SRC cpp
+// (1 2 3)
+Lisp_ptr lis1 = new Cons{1 , new Cons{2, new Cons{3, NIL}}};
+#+END_SRC
+ 
+ちょっとネストし始めると、目もあてられません：
+#+BEGIN_SRC cpp
+// (1 (2 3) (4 5))
+Lisp_ptr lis2 = new Cons{1,
+                new Cons{new Cons{2, new Cons{3, NIL}},
+                new Cons{new Cons{4, new Cons{5, NIL}},
+                NIL}}};
+#+END_SRC
+
+実装では 、もっと複雑なリストを構成する場面が多く、このような cons list構築のコードが溢れはじめる事態になりました。
+
+** Common Lisp では
+Common Lisp には、与えられた任意個の引数でリストを構築する [[http://www.lispworks.com/documentation/HyperSpec/Body/f_list_.htm][LIST]] 関数があります。
+
+#+BEGIN_SRC lisp
+(setf lis1 (list 1 2 3))
+(print lis1) ; (1 2 3)
+
+(setf lis2 (list 1 (list 2 3) (list 4 5)))
+(print lis2) ; (1 (2 3) (4 5))
+#+END_SRC
+コード: https://gist.github.com/4276242
+
+この Common Lisp の [[http://www.lispworks.com/documentation/HyperSpec/Body/03_dac.htm][&rest パラメータ]] のように、任意個の引数を簡単に渡せる仕組みが欲しくなります。
+
+** どうしたか
+C++11 には、 [[http://en.cppreference.com/w/cpp/utility/initializer_list][std::initializer_list]] という機能があります。これを用いて、以下のような関数を定義すると・・：
+#+BEGIN_SRC cpp
+Lisp_ptr make_cons_list(std::initializer_list<Lisp_ptr> ilist){
+  for(auto p : ilist){
+    // リストのケツに要素をブチ込む
+    ...
+  }
+  // NIL終端してリストを返す。
+  return ...;
+}
+#+END_SRC
+以下のような表記が可能になります：
+#+BEGIN_SRC cpp
+// (1 2 3)
+Lisp_ptr lis1 = make_cons_list({1, 2, 3});
+
+// (1 (2 3) (4 5))
+Lisp_ptr lis2 = make_cons_list({1,
+                                make_cons_list({2, 3}),
+                                make_cons_list({4, 5})});
+#+END_SRC
+
+これにより、任意個の引数を簡単に渡すことが出来、可読性が大きく向上しました。
+
+コード: https://gist.github.com/4276951#file-adv_sample_1_1-cc-L100-L141
+
+** 補足
+C++11 では、 '{' '}' で囲った [[http://en.cppreference.com/w/cpp/language/list_initialization][brace-enclosed list]] による初期化が色々な場面で使えるようになっています。
+
+標準コンテナも対応していて、以下のように使えます：
+#+BEGIN_SRC cpp
+// 1,2,3,4,5 を持った vector
+std::vector<int> hoge{1, 2, 3, 4, 5};
+#+END_SRC
+コード: https://gist.github.com/4276972
+
+そして、std::initializer_list<T> を引数に取ることで、ユーザ定義の関数もこの機能を使用できます。先程の =make_cons_list= は、これを使用した例になっています。
+
+また、std::initializer_list<T> へは、 [[http://en.cppreference.com/w/cpp/iterator/begin][std::begin ]], [[http://en.cppreference.com/w/cpp/iterator/end][std::end]] でiterator を取ってアクセスできます。このため、 =make_cons_list= は、 [[http://en.cppreference.com/w/cpp/language/range-for][Range-based for loop]] を用いて書かれています。これについては、次項で説明します。
+
+* 実例2 DOLISTマクロ
+** なにが起こったか
+実装を行なっていると、cons list に対してループする処理が多々ありました。面倒なのは、cons list の構造上、list を めくるのに必要なコード量が多くなってしまうことでした。先程のコードの再掲ですが、このようなコードが各所にばらまかれるのは困りものです：
+#+BEGIN_SRC cpp
+for(auto p = list3;
+    p.tag() == Tag::cons && p.get<Cons*>();
+    p = p.get<Cons*>()->cdr){
+  std::cout << p.get<Cons*>()->car.get<int>() << std::endl;
+}
+#+END_SRC
+
+しかし、cons list に対しては、所々で色々な処理をする場面があり、当然、上記のループの中身も一様ではありません。結局、このループを定型文とし、コピペを繰り返す事態に陥っていました。
+
+** Common Lisp では
+Common Lisp には、与えられたリストに対してループする [[http://www.lispworks.com/documentation/HyperSpec/Body/m_dolist.htm][DOLIST]] マクロがあります。
+
+#+BEGIN_SRC lisp
+;; 表示してまわったり
+(dolist (p '(1 2 3))
+  (print p))
+
+;; 和をとってみたり
+(let ((accum 0))
+  (dolist (p '(1 2 3 4 5))
+    (incf accum p))
+  (print accum))
+#+END_SRC
+コード: https://gist.github.com/4276269
+
+このように、
+- *ループの回し方* は再利用したい
+- *ループの中身* は差し替えたい
+という場合に、DO-系列のマクロが活躍してくれます。
+
+こんな願いを叶わないのでしょうか・・
+  
+** どうしたか
+*** call-with-* に読みかえる
+C++ には、 [[http://en.cppreference.com/w/cpp/algorithm][関数を受け渡すインターフェースを持つ標準ライブラリ]] が既に存在しているので、まずはそれに倣って実装することを考えました：
+#+BEGIN_SRC cpp
+template<typename Fun>
+void do_list(Lisp_ptr list, Fun fun){
+  for(auto p = list;
+      p.tag() == Tag::cons && p.get<Cons*>();
+      p = p.get<Cons*>()->cdr){
+    fun(p.get<Cons*>()->car);  // ここで受け取った関数を呼ぶ
+  }
+}
+
+// 引き渡す関数
+void printer(Lisp_ptr p){
+  std::cout << p << std::endl;
+}
+
+Lisp_ptr lis1 = make_cons_list({1, 2, 3});
+
+do_list(lis1, printer);
+#+END_SRC
+また、C++11 には lambda式があるので、書き捨ての関数を定義するには困りません：
+#+BEGIN_SRC cpp
+do_list(lis1,
+        [](Lisp_ptr p) -> void {
+          std::cout << p << endl;
+        });     
+#+END_SRC
+
+Scheme的な call-with- 系の関数に読み変えることで、「ループの回し方は再利用したい」を叶えることができました。
+
+コード: https://gist.github.com/4277012#file-adv_samle_2_1-cc-L116-L137
+
+*** C++ iterator に合わせる
+その後、C++11 には [[http://en.cppreference.com/w/cpp/language/range-for][Range-based for loop]] 構文があるので、これに合わせることで、もっと簡単な表記が可能になることに気づきました。
+
+cons list を扱う C++ iterator の実装のため、以下のものを書きました：
+- cons list を順にめくる、 [[http://en.cppreference.com/w/cpp/concept/ForwardIterator][Forward Iterator]] の用件を満たすクラス(ConsIter)
+- cons list を引数にとり、ConsIter 型 の値を返す begin(), end() 関数
+
+#+BEGIN_SRC cpp
+// 宣言だけ・・
+
+class ConsIter : public std::forward_iterator_tag{
+public:
+  ConsIter();
+  explicit ConsIter(Lisp_ptr p);
+  ConsIter(const ConsIter&);
+
+  ConsIter& operator=(const ConsIter&)l
+
+  Lisp_ptr operator*() const;
+  Lisp_ptr* operator->() const;
+  ConsIter& operator++();
+  ConsIter operator++(int);
+
+  bool operator==(const ConsIter& other) const;
+  bool operator!=(const ConsIter& other) const;
+
+private:
+  Lisp_ptr p_;
+};
+
+ConsIter begin(Lisp_ptr p);
+ConsIter end(Lisp_ptr p);
+#+END_SRC
+
+これにより、以下のような表記が実現できます：
+
+#+BEGIN_SRC cpp
+    for(auto p : lis1){
+      std::cout << p << endl;
+    }
+#+END_SRC
+
+C++ 的に馴染みのある *for* で構文が示されるようになり、ずいぶんすっきりしました。
+
+コード: https://gist.github.com/4277039#file-adv_sample_2_2-cc-L117-L169
+
+*** dotted list の扱い
+実際のコードでは、[[http://clhs.lisp.se/Body/26_glo_d.htm#dotted_list][dotted list]] を渡された時に対処する必要があります。
+
+=do_list= 関数の場合は、追加の引数として「dotted list の末尾の要素を扱う関数」を与え、取り扱えるようにしています。
+
+一方、ConsIter の場合は、 dotted list の末尾をめくろうとした場合に、例外を投げるようにしました。
+
+* 実例3 DESTRUCTURING-BINDマクロ(もどき)
+** なにが起こったか
+実装を行なっていると、cons list から特定の構造を取り出すという場面がいくつか見られました。
+
+例えばいくつかのScheme構文について：
+- (quote <datum>) :: リストから、値を一つ取り出したい。
+- (set! <variable> <expression>) :: リストから、変数名と式を一つずつ取り出したい。
+- (lambda <formals> <body>) :: リストから、仮引数リストと任意個の式を一つずつ取り出したい。
+
+これらを単純に書き下すと、以下のようになってしまいます：
+#+BEGIN_SRC cpp
+void parse_quote(Lisp_ptr p){
+  ConsIter i = begin(p);
+
+  auto sym = *i;                 // symbol 'quote'
+  ++i;
+
+  auto datum = *i;               // quote's argument
+  // ...
+}
+
+void parse_set_(Lisp_ptr p){
+  ConsIter i = begin(p);
+
+  auto sym = *i;                 // symbol 'set!'
+  ++i;
+
+  auto var = *i;                 // set! 's variable
+  ++i;
+
+  auto expr = *i;                // set! 's expression
+  // ...
+}
+
+void parse_lambda(Lisp_ptr p){
+  ConsIter i = begin(p), e = end(p);
+
+  auto sym = *i;                 // symbol 'lamdba'
+  ++i;
+
+  auto formals = *i;             // lambda's formals
+  ++i;
+
+  auto body = i.base(); // body: cons list そのものを取り出す
+  // ...
+}
+#+END_SRC
+急に iterator を進めたり、途中でその中身を取り出したりと、後で痛い目に遭いそうなコードになっています。
+
+このようなコードを、 R5RS での library syntax についても記述していたのですが、それらの解析コードは壮絶なことになってしまいました。
+
+** Common Lisp だと
+Common Lisp には、与えられたリストを任意の lambda list の構造として展開できる [[http://www.lispworks.com/documentation/HyperSpec/Body/m_destru.htm][DESTRUCTURING-BIND]] マクロがあります。
+
+#+BEGIN_SRC lisp
+(destructuring-bind (a b c)
+    '(1 2 3)
+  (print a) ; 1
+  (print b) ; 2
+  (print c)) ; 3
+
+(destructuring-bind (a b (c d) (e &rest f))
+    '(1 (2 3) (4 5) (6 7 8 9))
+  (print a)  ; 1
+  (print b)  ; (2 3)
+  (print c)  ; 4
+  (print d)  ; 5
+  (print e)  ; 6
+  (print f)) ; (7 8 9)
+#+END_SRC
+コード: https://gist.github.com/4276284
+
+さすがにネストした構造を辿るのは難しいとしても、
+- 何要素のlistをめくりたいかを明示し、
+- 適当な名前をつけて取り出す。
+くらいのことは実現したいと考えました。
+
+** どうしたか
+以下のように呼びだせる =bind_cons_list= 関数を設計しました：
+#+BEGIN_SRC cpp
+void parse_quote(Lisp_ptr p){
+  bind_cons_list(p, [](Symbol*, Lisp_ptr datum){
+    // ...
+  }); 
+}
+
+void parse_set_(Lisp_ptr p){
+  bind_cons_list(p, [](Symbol*, Lisp_ptr var, Lisp_ptr expr){
+    // ...
+  }); 
+}
+
+void parse_lambda(Lisp_ptr p){
+  bind_cons_list(p, [](Symbol*, Lisp_ptr formals, ConsIter body){
+    // ...
+  }); 
+}
+#+END_SRC
+
+variadic template を用い、渡された関数の引数の数だけ値を取り出すことを考えました。どのような値を取り出すつもりなのかが一目瞭然となりました。
+
+** 実装(よみとばし推奨)
+コードは以下にあります
+
+コード: https://gist.github.com/4277094#file-adv_sample_3_1-cc-L164-L258
+
+*** =bind_cons_list=
+まずは入口です：
+#+BEGIN_SRC cpp
+template<typename Fun>
+void bind_cons_list(Lisp_ptr p, Fun fun){
+  entry_destructor(begin(p), end(p), fun, &Fun::operator());
+}
+#+END_SRC
+この時点では、関数の引数リストを覗けないので、一旦、展開用関数に処理を放り投げます。
+
+*** =entry_destructor=
+オーバーロードした関数の束で、関数の signature を取り出します：
+#+BEGIN_SRC cpp
+// ラムダ式
+template<typename Iter, typename Fun, typename Ret, typename... Args>
+void entry_destructor(Iter b, Iter e, Fun fun, Ret (Fun::*)(Args...)){
+  destructor<Args...>()(b, e, fun);
+}
+  
+// ラムダ式 (const)
+template<typename Iter, typename Fun, typename Ret, typename... Args>
+void entry_destructor(Iter b, Iter e, Fun fun, Ret (Fun::*)(Args...) const){
+  destructor<Args...>()(b, e, fun);
+}
+
+// 関数ポインタ
+template<typename Iter, typename Fun, typename Ret, typename... Args>
+void entry_destructor(Iter b, Iter e, Fun fun, Ret (*)(Args...)){
+  destructor<Args...>()(b, e, fun);
+}
+#+END_SRC
+
+このラムダ式の signature を引っ張り出す手法は、[[ http://stackoverflow.com/questions/6512019/can-we-get-the-type-of-a-lambda-argument][ stack overflow のこの問答 ]]が元ネタです。そこにもある通り、上記のコードのみでは不完全で、あらゆる「呼び出しできるもの」に対応するには、さらにオーバーロードを重ねる必要があります。
+
+簡単に行うには、 [[http://www.boost.org/doc/libs/1_52_0/libs/function_types/doc/html/index.html][Boost.function_types]] の [[http://www.boost.org/doc/libs/1_52_0/libs/function_types/doc/html/boost_functiontypes/reference/decomposition.html#boost_functiontypes.reference.decomposition.parameter_types][parameter_types]] を使うのが有効でしょう。
+
+*** =destructor=
+実際に cons list を読んで、中身を取り出す箇所です：
+#+BEGIN_SRC cpp
+template<typename... F_Args>
+struct destructor;
+
+template<>
+struct destructor<>{
+  template<typename Iter, typename Fun, typename... Args>
+  void operator()(Iter, Fun f, Args... args) const {
+    f(args...);
+  }
+};
+
+template<typename F_Arg1, typename... F_Args>
+struct destructor<F_Arg1, F_Args...>{
+  template<typename Iter, typename Fun, typename... Args>
+  void operator()(Iter i, Fun f, Args... args) const{
+    auto arg1 = destructor_cast<F_Arg1>(i);
+    ++i;
+    destructor<F_Args...>()(++i, f, args..., arg1);
+  }
+};
+#+END_SRC
+
+やっていることは：
+0. destructor<> の template 引数に、引き渡し先関数の引数リストを入れておく。
+1. destructor<> の template 引数の先頭を取り出す。
+2. iterator の先頭の値を見て、先程取り出された型にキャスト(=destructor_cast=)して取り出す。
+3. iterator を一個すすめる。
+4. destructor<> の template 引数を一個減らして、再帰する。
+5. destructor<> の template 引数が空になったら終わり。
+   受け取った関数を呼び出す。
+
+色々な所にパラメータがくっついているので、一見カオスですが、ごく普通の再帰です。
+       
+*** =destructor_cast=
+=destructor= で使う専用のキャストです。
+#+BEGIN_SRC cpp
+template<typename T>
+inline
+T destructor_cast(ConsIter i){
+  return (*i).get<T>();
+}
+
+template<>
+inline
+Lisp_ptr destructor_cast(ConsIter i){
+  return *i;
+}
+
+template<>
+inline
+ConsIter destructor_cast(ConsIter i){
+  return i;
+}
+#+END_SRC
+
+=Lisp_ptr= や =ConsIter= という型を特別に扱うためだけに導入されています。
+
+*** そのほか
+今回のコードは、例示のために色々けずっています。実際に実装で使用しているコードは、以下のような要因でもっとゴチャゴチャです：
+- 関数の引数の型を確認し、期待した型の値が取り出せているかどうかを確認
+- 関数の引数の数と、 cons list の長さが合っているか確認
+- でも ConsIter を取り出した時は、cons list の残りを全部取り出したと見なせる。 cons list の方が長い分にはOKなので、チェックを飛ばす。
+
+** C++界隈では実際どうなの？
+今回行ったことは、以下のようなものと考えられます：
+1. 関数の signature を解析する。
+2. 解析結果を元に、与えられた iterator の指す先を parse する。
+3. parse 結果を引数として関数を呼び出す。
+すなわち、関数の signature から簡易解析器を作っているといえます。
+
+調べた限りでは、こんなヘンテコな関数呼び出しを行う手法は紹介されていないようです。というのも、このような問題に対して、C++ 界隈では別のアプローチ ーー [[http://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/Expression-template][Expression Template]] が使われているからだと思われます。 [[http://www.boost.org/doc/libs/1_52_0/libs/spirit/doc/html/spirit/introduction.html#spirit.introduction.a_quick_overview_of_parsing_with__emphasis_spirit_qi__emphasis_][Boost.Spirit.Qi]] や [[http://www.boost.org/doc/libs/1_52_0/doc/html/xpressive/user_s_guide.html#boost_xpressive.user_s_guide.introduction.hello__world_][Boost.xpressive の static regex ]]のように、解析器を演算子 overloadでつくりあげ、それを使うというやりかたです。これならばネストした構造も扱うことができます。
+
+他の手法として考えられるのは・・：
+ - わざわざ関数の引数に束縛しないで、 [[http://en.cppreference.com/w/cpp/utility/tuple][std::tuple]] に値として吐き出す。たぶんこっちの方が簡単。 [[http://www.boost.org/doc/libs/1_52_0/libs/tuple/doc/tuple_users_guide.html#tiers][Boost.tuple の tier]] みたいに実装できそう。
+ - 元の関数を、頑張って [[http://en.cppreference.com/w/cpp/utility/functional/bind][std::bind]] やら何やらでカリー化する。その結果の関数に、一つずつを引数与えていけばよい。
+ - 最初の引数を見て、それを基に動的に解析する printf style (!?)
+
+一歩引いて考えてみると、 Lisp 以外の言語では、何らかの構造を持った値を考えるときには、その構造を表現する型の定義から入るのが普通です。一方、 Lisp の場合は、 まず cons list に突っ込んで、適当な構造で取り出すということが、割とよく行われます。・・成程、この DESTRUCTURING-BIND なんかも、「リストは万能なんだから、とりあえず突っ込んどけばなんとかなるでしょ」という old-fashioned lisper の権化なのかもしれません。
+
+
+* おわりに
+** まとめ
+C++11 になって、これまできれいに書き辛かったパターンが割とすっきり書けるようになりました。 特に lambda 式のサポートのおかげで、関数やクロージャを引き渡す記法が簡単に書けるようになりました。以下のように対応がとれると考えています：
+
+- &restパラメータ :: initializer_list
+- do系マクロ :: iterator 書いて Range-based for loop
+- with系マクロ :: call-with-* だと思って 関数を引数に渡す。
+
+** ぽえむ
+とはいえ、メタプログラミングといいながら、演算子オーバーロードみたいに既存の構文を引っかけるとか、そういうのだけじゃなくて、 [[http://www.lispworks.com/documentation/HyperSpec/Body/m_defmac.htm][defmacro]] みたいに全く新しい制御構文つくったりとか、 [[http://www.lispworks.com/documentation/HyperSpec/Body/02_aa.htm][readtable]] 触って字句構造いじり倒したりとか、そういう荒波に揉まれて揉み返されたりへの、
+
+いったいおれ　どうな　て
+
+#+BEGIN_EXAMPLE
+そんなわけでC++11にある新機能のいくつかを使ってみたのでした。
+
+「よかったのか ホイホイ template で真似ようとして」
+「Common Lisp は どんな構文だってかまわないで defmacro しちゃう言語なんだぜ」
+
+「こんな構文始めてだけどいいんです・・」
+「僕・・こんな readtable 好きですから・・」
+#+END_EXAMPLE
+
+** めも
+- タイトル :: Common Lispを書いていたら現われたAWKパターンとその実装
+- 出演 :: cl-iterate, cl-ppcre
+- 時期 :: 未定
+
+[fn:enumClass: C++11 機能の [[http://en.cppreference.com/w/cpp/language/enum][ enum class]] を使用しました。 ] 
+[fn:autoAndConst: C++11 機能の [[http://en.cppreference.com/w/cpp/language/auto][auto specifier]], [[http://en.cppreference.com/w/cpp/language/constexpr][constexpr]] を使用しました。 ] ：
