@@ -4,7 +4,6 @@ Welcome to the zatuscheme wiki!
 
 - [[https://github.com/y2q-actionman/zatuscheme/wiki/release_alpha_1][alpha.1 release note]]
 
-- [[https://github.com/y2q-actionman/zatuscheme/wiki/2012_lisp_adv][C++11を書いていたら現われたCommon Lispパターンとその実装]]
-  [[http://qiita.com/advent-calendar/2012/lisp][Lisp Advent Calender 2012]] の記事の原稿
+- [[https://github.com/y2q-actionman/zatuscheme/wiki/2012_lisp_adv][C++11を書いていたら現われたCommon Lispパターンとその実装]] :: [[http://qiita.com/advent-calendar/2012/lisp][Lisp Advent Calender 2012]] の記事の原稿
   
 
