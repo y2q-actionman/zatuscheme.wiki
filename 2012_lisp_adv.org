@@ -508,7 +508,7 @@ C++11 になって、これまできれいに書き辛かったパターンが�
 - with系マクロ :: call-with-* だと思って 関数を引数に渡す。
 
 ** ぽえむ
-とはいえ、メタプログラミングといいながら、演算子オーバーロードみたいに既存の構文を引っかけるとか、そういうのだけじゃなくて、 [[http://www.lispworks.com/documentation/HyperSpec/Body/m_defmac.htm][defmacro]] みたいに全く新しい制御構文つくったりとか、 [[http://www.lispworks.com/documentation/HyperSpec/Body/02_aa.htm][readtable]] 触って字句構造いじり倒したりとか、そういう荒波に揉まれて揉み返されたりへの、
+とはいえ、メタプログラミングというなら、演算子オーバーロードみたいに既存の構文を引っかけるとかそういうのだけじゃなくて、 [[http://www.lispworks.com/documentation/HyperSpec/Body/m_defmac.htm][defmacro]] みたいに全く新しい制御構文つくったりとか、 [[http://www.lispworks.com/documentation/HyperSpec/Body/02_aa.htm][readtable]] 触って字句構造いじり倒したりとか、そういう荒波に揉まれて揉み返されたりへの、
 
 いったいおれ　どうな　て
 
