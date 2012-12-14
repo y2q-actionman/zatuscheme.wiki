@@ -502,7 +502,7 @@ ConsIter destructor_cast(ConsIter i){
 
 他の手法として考えられるのは・・：
  - わざわざ関数の引数に束縛しないで、 [[http://en.cppreference.com/w/cpp/utility/tuple][std::tuple]] に値として吐き出す。たぶんこっちの方が簡単。 [[http://www.boost.org/doc/libs/1_52_0/libs/tuple/doc/tuple_users_guide.html#tiers][Boost.tuple の tier]] みたいに実装できそう。
- - 元の関数を、頑張って [[http://en.cppreference.com/w/cpp/utility/functional/bind][std::bind]] やら何やらでカリー化する。その結果の関数に、一つずつを引数与えていけばよい。
+ - 元の関数を、頑張って [[http://en.cppreference.com/w/cpp/utility/functional/bind][std::bind]] やら何やらでカリー化する。その結果の関数に、引数を一つずつ与えていけばよい。
  - 最初の引数を見て、それを基に動的に解析する printf style (!?)
 
 一歩引いて考えてみると、 Lisp 以外の言語では、何らかの構造を持った値を考えるときには、その構造を表現する型の定義から入るのが普通です。一方、 Lisp の場合は、 まず cons list に突っ込んで、適当な構造で取り出すということが、割とよく行われます。・・成程、この DESTRUCTURING-BIND なんかも、「リストは万能なんだから、とりあえず突っ込んどけばなんとかなるでしょ」という old-fashioned lisper の権化なのかもしれません。
