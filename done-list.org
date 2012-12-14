@@ -1,6 +1,18 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 new->old順
+- <2012-12-14 金>
+  - 実行時例外をC++ exceptionに
+    それを前提としていない冗長な箇所は、まだ残っている
+  - eval() の defaultでpopする動作をあらためる
+    vm-op にだけ off にした
+  - 引数access の proxy class
+    ZsArgs
+  - typed-destruct strict mode
+    長さの厳密なチェックをする
+
+    
+
 - <2012-12-04 火>
   - vm_op_if で使うのを code stack にする
   - leave_frame のところに戻り先envを置く。

@@ -5,6 +5,10 @@
 ** のこってる関数
    - rationalize
    - char-ready?
+     - 基本は、O_NONBLOCK付加→fgetc(3)→ungetc(3)→O_NONBLOCK除去
+     - unlocked_stdio を使用してスレッド競合で止まる可能性も除去しないといけない？
+       - マルチスレッドをサポートするなら、だが
+       - ftrylockfile(3)
 ** GC
 ** integer overflow 対策
 
@@ -18,32 +22,23 @@
    - もしくは function->macro! とか・・
 ** keyword の整理
 ** set! の名前変えよう
-
 ** builtin_numberからnumberに一部移転
    accumulateはたぶん破壊的変更するoperationを入れてまかせた方が速い。
-** 実行時例外をC++ exceptionに
-   もはやこの方が楽かも
-   あと、引数チェックについて毎回チェックコード入れるのとの兼ね合い
-   - 例外で飛ぶことを前提とした、readerの書き直し
-** eval(): defaultでpopする動作をあらためる
-   - 同じものを積みなおすvm-opがいくつかあるため
-   - 何箇所か、code stack経由じゃなくて直でjumoできそうな箇所を上手いことやる。
 ** let実装
    - letのbinding listをそのまま解釈するようなvm-opを作れば、組み変えの手間がない?
    - letrec が妙に複雑なのは、変なことしてるせい？
-** 引数access
-   proxy class でも設計するか
-
+** 例外で飛ぶことを前提とした、readerの書き直し
+   number parserのエラーハンドリングが冗長
 ** エラー処理
    1. Native Func の型変更とかきなおし
       エラー時のぶっとびをサポート
    2. SRFI-34 例外処理
    3. warningnと例外を統一して扱う
       restartを入れる？
-** number parserのエラーハンドリングが冗長
 ** EOFをまともに扱えるように
 ** whole-macro 復活?
-** typed-destruct strict mode
+** 先頭をとりのぞくために、ConsIter を使う
+   bind_cons_list の濫用の原因
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
@@ -61,14 +56,6 @@
 ** autoconf で __cplusplus を見てC++0xコンパイラ判定
 ** -Winlineつけてコードサイズを調整
 ** やっぱり-Wswitch-enumをやめる？
-** 実行時に使うシンボルは毎回internするんじゃなくて、どこかglobalなところに初期化時に置く
-   - シンボルテーブルの初期化時に与えたり・・
-   - 昔のように、keyword.hhを(builtin_keyword.hhとかして)復活させ、"install_builtin_keyword()"とかするか
-** char-ready?
-   - 基本は、O_NONBLOCK付加→fgetc(3)→ungetc(3)→O_NONBLOCK除去
-   - unlocked_stdio を使用してスレッド競合で止まる可能性も除去しないといけない？
-   -- マルチスレッドをサポートするなら、だが
-   -- ftrylockfile(3)
 ** function_traits的なものを使った簡単な組み込み関数実装
 ** R5RSの例に沿った数の実装
 ** wchar_t 化
@@ -77,9 +64,11 @@
 ** (どうせ)文字の大小無視比較は環境依存
 ** 大文字にするか小文字にするかは C macro か何かで切り替え
 
-** std::function + Variadic Template でバインダ作り直し
-   単純にarrayで取り出すのも必要か
 ** builtin 関数をincludeしてみる
+** 実行時に使うシンボルは毎回internするんじゃなくて、どこかglobalなところに初期化時に置く
+   - シンボルテーブルの初期化時に与えたり・・
+   - 昔のように、keyword.hhを(builtin_keyword.hhとかして)復活させ、"install_builtin_keyword()"とかするか
+
 * multithread
   delay を 使うと thread が立ったら楽しい
 * debuggability
