@@ -155,6 +155,7 @@ std::vector<int> hoge{1, 2, 3, 4, 5};
 ** なにが起こったか
 実装を行なっていると、cons list に対してループする処理が多々ありました。面倒なのは、cons list の構造上、list を めくるのに必要なコード量が多くなってしまうことでした。先程のコードの再掲ですが、このようなコードが各所にばらまかれるのは困りものです：
 #+BEGIN_SRC cpp
+// こんなのコピペしたくない
 for(auto p = list3;
     p.tag() == Tag::cons && p.get<Cons*>();
     p = p.get<Cons*>()->cdr){
@@ -356,18 +357,26 @@ Common Lisp には、与えられたリストを任意の lambda list の構造�
 #+BEGIN_SRC cpp
 void parse_quote(Lisp_ptr p){
   bind_cons_list(p, [](Symbol*, Lisp_ptr datum){
+    // リストから二要素引っ張り出し、順に引数に bind
+    // sym = 1要素目, datum = 2要素目
     // ...
   }); 
 }
 
 void parse_set_(Lisp_ptr p){
   bind_cons_list(p, [](Symbol*, Lisp_ptr var, Lisp_ptr expr){
+    // リストから三要素引っ張り出し、順に引数に bind
+    // sym = 1要素目, var = 2要素目, expr = 3要素目
     // ...
   }); 
 }
 
 void parse_lambda(Lisp_ptr p){
   bind_cons_list(p, [](Symbol*, Lisp_ptr formals, ConsIter body){
+    // リストから二要素引っ張り出し、順に引数に bind
+    //  sym = 1要素目, formals = 2要素目
+    // 第三引数には、リストの残りを指す iterator をそのまま渡す
+    //  expr = リストの残り
     // ...
   }); 
 }
