@@ -68,6 +68,9 @@
    - シンボルテーブルの初期化時に与えたり・・
    - 昔のように、keyword.hhを(builtin_keyword.hhとかして)復活させ、"install_builtin_keyword()"とかするか
 
+** Calling の更新
+   - Calling :: whole, quoted, evaluated
+   - Return-as :: value, stack, code
 * multithread
   delay を 使うと thread が立ったら楽しい
 * debuggability
