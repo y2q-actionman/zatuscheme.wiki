@@ -64,7 +64,6 @@
 ** (どうせ)文字の大小無視比較は環境依存
 ** 大文字にするか小文字にするかは C macro か何かで切り替え
 
-** builtin 関数をincludeしてみる
 ** 実行時に使うシンボルは毎回internするんじゃなくて、どこかglobalなところに初期化時に置く
    - シンボルテーブルの初期化時に与えたり・・
    - 昔のように、keyword.hhを(builtin_keyword.hhとかして)復活させ、"install_builtin_keyword()"とかするか

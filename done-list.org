@@ -1,6 +1,8 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 new->old順
+- <2012-12-25 火> builtin 関数をincludeしてみる
+
 - <2012-12-14 金>
   - 実行時例外をC++ exceptionに
     それを前提としていない冗長な箇所は、まだ残っている
