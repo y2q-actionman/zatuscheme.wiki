@@ -2,6 +2,9 @@
 
 * 優先度高
 ** R5RS macro
+   - 最初のkeywordにbindしないように
+   - syntax-rules で vector を取れるように
+   - pattern に syntactic alias が入ってきた時になにが起こるか検証
 ** のこってる関数
    - rationalize
    - char-ready?
