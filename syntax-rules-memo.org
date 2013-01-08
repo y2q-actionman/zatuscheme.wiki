@@ -1,0 +1,13 @@
+* 前準備
+  (syntax-rules ...) で特殊な SyntaxRules class を返す。
+  SyntaxRules は、 (expression environment) の二引数で呼べる関数
+  syntax-rules の中身と、syntax-rules が呼ばれたときの環境を持つ。
+
+* 評価
+1. SyntaxRulesの持つ環境に繋がる、空のenvを用意する
+2. rule を一つずつめくっていく。
+   match の度に、その symbol に以下をbind
+     (make-syntactic-closure [引数として渡されたenv] '() [matchしたform])
+3. matchが成功したら、その環境を vmにset し、
+   返すべき template を code にsetする。
+4. あとは普通ににeval
