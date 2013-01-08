@@ -74,6 +74,8 @@
 ** Calling の更新
    - Calling :: whole, quoted, evaluated
    - Return-as :: value, stack, code
+** lisp_ptr を key にとる hash関数用意していいんじゃないのかな
+   (hash値は void* ので OK)
 * multithread
   delay を 使うと thread が立ったら楽しい
 * debuggability
