@@ -5,6 +5,9 @@
    - 最初のkeywordにbindしないように
    - syntax-rules で vector を取れるように
    - pattern に syntactic alias が入ってきた時になにが起こるか検証
+   - templateには、展開結果を埋め込んであげないといけない
+     quasiquote的に実装できる?
+   - pattern の調査は事前に
 ** のこってる関数
    - rationalize
    - char-ready?
