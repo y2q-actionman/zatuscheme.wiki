@@ -76,6 +76,8 @@
    - Return-as :: value, stack, code
 ** lisp_ptr を key にとる hash関数用意していいんじゃないのかな
    (hash値は void* ので OK)
+** eq hash func をちゃんとする
+    char, bool のやつは大丈夫か？
 * multithread
   delay を 使うと thread が立ったら楽しい
 * debuggability
