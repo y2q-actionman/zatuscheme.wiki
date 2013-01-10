@@ -8,6 +8,8 @@
    - templateには、展開結果を埋め込んであげないといけない
      quasiquote的に実装できる?
    - pattern の調査は事前に
+     check-duplicateの問題は。それはそれで調査。
+     いつ値がsetされたのか確かめないと、変な上書きするかもしれない
 ** のこってる関数
    - rationalize
    - char-ready?
