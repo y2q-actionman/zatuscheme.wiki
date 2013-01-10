@@ -10,6 +10,8 @@
    - pattern の調査は事前に
      check-duplicateの問題は。それはそれで調査。
      いつ値がsetされたのか確かめないと、変な上書きするかもしれない
+     - 変数を capture する lambda式を static const にしていた。
+       これをやると、一度作られた lambda式は、延々と「最初の」引数を参照し続けることになる。
 ** のこってる関数
    - rationalize
    - char-ready?
@@ -75,7 +77,8 @@
 ** 実行時に使うシンボルは毎回internするんじゃなくて、どこかglobalなところに初期化時に置く
    - シンボルテーブルの初期化時に与えたり・・
    - 昔のように、keyword.hhを(builtin_keyword.hhとかして)復活させ、"install_builtin_keyword()"とかするか
-
+   - むしろ、組み込み関数を呼ぶためにやってるので、組み込み関数を直接探
+     索する方法を用意した方がよいか
 ** Calling の更新
    - Calling :: whole, quoted, evaluated
    - Return-as :: value, stack, code
