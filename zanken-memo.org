@@ -12,6 +12,14 @@
      いつ値がsetされたのか確かめないと、変な上書きするかもしれない
      - 変数を capture する lambda式を static const にしていた。
        これをやると、一度作られた lambda式は、延々と「最初の」引数を参照し続けることになる。
+   - native function に syntax closure が入ってきちゃう問題
+     対応策
+     - implicit forcing 
+       delay も同じ現象を引き起こすので、それに対処できるかも。
+     - self evaluating な値を wrapしない
+       判定関数をよういする
+     - identifier の eq hashを直す
+       identifier=? のセマンティクスを持つ hash でないといけない。
 ** のこってる関数
    - rationalize
    - char-ready?
@@ -49,6 +57,8 @@
 ** whole-macro 復活?
 ** 先頭をとりのぞくために、ConsIter を使う
    bind_cons_list の濫用の原因
+** std::get みたいに list に触るinterface
+   nth とか
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
