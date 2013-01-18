@@ -31,6 +31,8 @@
      単に同じ名前の symbol (環境を無視) に bind すればいいんじゃないの
    - usage-env の let を参照するには？
      rsc-macro-transformer の semantics が必要?
+     - env hash を eq hash に
+     - 同じものへの alias をまとめるように
 ** のこってる関数
    - rationalize
    - char-ready?
