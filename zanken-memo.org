@@ -26,6 +26,9 @@
    - alias to alias
      元環境で bind されていたら、それを持っていくようにした。大丈夫なのか？
      eval() 側で「書きかえていい環境」を用意するんじゃなく、syntax-rules 内で考え、環境を返すように。
+   - bind to syntactic alias
+     本当に 'syntactic closure 自身に bind' という実装が必要なのだろうか？
+     単に同じ名前の symbol (環境を無視) に bind すればいいんじゃないの
 ** のこってる関数
    - rationalize
    - char-ready?
