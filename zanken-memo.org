@@ -23,6 +23,9 @@
    - ellipsis
      identifier 以外の pattern の並びを上手くあつかえない
      matching は上手くいっているが、 expand でも同様にしないといけない
+   - alias to alias
+     元環境で bind されていたら、それを持っていくようにした。大丈夫なのか？
+     eval() 側で「書きかえていい環境」を用意するんじゃなく、syntax-rules 内で考え、環境を返すように。
 ** のこってる関数
    - rationalize
    - char-ready?
