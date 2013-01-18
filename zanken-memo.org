@@ -29,6 +29,8 @@
    - bind to syntactic alias
      本当に 'syntactic closure 自身に bind' という実装が必要なのだろうか？
      単に同じ名前の symbol (環境を無視) に bind すればいいんじゃないの
+   - usage-env の let を参照するには？
+     rsc-macro-transformer の semantics が必要?
 ** のこってる関数
    - rationalize
    - char-ready?
