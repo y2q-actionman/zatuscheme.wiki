@@ -46,14 +46,16 @@
        leave_frame や VM::set_frame() 時に戻す、とか
        - その環境が lambda に補足されたら? bind 作りなおし?
 ** のこってる関数
-   - rationalize
    - char-ready?
      - 基本は、O_NONBLOCK付加→fgetc(3)→ungetc(3)→O_NONBLOCK除去
      - unlocked_stdio を使用してスレッド競合で止まる可能性も除去しないといけない？
        - マルチスレッドをサポートするなら、だが
        - ftrylockfile(3)
 ** GC
-** integer overflow 対策
+** 数値まわり
+   - integer overflow 対策
+   - rationalize などの有理数まわりの実装
+   - int を Lisp_ptr に入れこむ
 
 ** constness support
    - Lisp_ptr にフラグいっこいれる
