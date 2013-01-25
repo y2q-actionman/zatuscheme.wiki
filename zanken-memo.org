@@ -85,6 +85,12 @@
 ** std::get みたいに list に触るinterface
    nth とか
 ** equal のファイルを分ける
+** bulitin interpreted function を専用の構造体に
+   そして、 C++ load を削除
+** zs_error_arg1 で、関数名や引数を埋めこんだ例外に
+   - まず、 type error から
+   - zs_error との継承まわりの気持ち悪いのを解消
+     protected な default constructor とか
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
