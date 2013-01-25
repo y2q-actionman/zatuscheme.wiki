@@ -33,6 +33,18 @@
      rsc-macro-transformer の semantics が必要?
      - env hash を eq hash に
      - 同じものへの alias をまとめるように
+   - bind to syntactic alias (2)
+     やはり、aliasの指す先の環境を書き換えることが必要
+     - macro_test.cc の =aif= の例
+       同じ symbol + 環境を指す syntactic closure だが、
+       片方は alias で、もう片方は式の syntactic closure 。
+       「 alias に bind して環境は書きかえない」だと、この alias に bind しても、
+       後者の syntactic closure から参照できない!
+
+     Env が持つ table は 'symbol <-> Lisp_ptr' のみと仮定してよさそうだ
+     - 「上書きした alias 一覧」を Env 中のどこかに管理し、
+       leave_frame や VM::set_frame() 時に戻す、とか
+       - その環境が lambda に補足されたら? bind 作りなおし?
 ** のこってる関数
    - rationalize
    - char-ready?
