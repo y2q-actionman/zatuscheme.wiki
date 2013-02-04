@@ -52,6 +52,10 @@
        - マルチスレッドをサポートするなら、だが
        - ftrylockfile(3)
 ** GC
+   このとき、ついでに Lisp_ptr の構造を変更
+   LispObj からの継承??
+   - 第一 field に tag だけ保持。
+     これをアクセスする関数は絶対に virtual にしないこと!!
 ** 数値まわり
    - integer overflow 対策
    - rationalize などの有理数まわりの実装
@@ -93,6 +97,8 @@
    - まず、 type error から
    - zs_error との継承まわりの気持ち悪いのを解消
      protected な default constructor とか
+** builtin の実装を整理
+   プリプロセッサマクロで、 .defs.hh なんかをまとめる
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
