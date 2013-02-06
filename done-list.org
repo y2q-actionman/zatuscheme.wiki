@@ -65,6 +65,22 @@ new->old順
         aif の例は、外側に let があるかないかで参照する scope が異なるのかどうかというもの。
         この場合、 aif に it の参照は閉じるべきだと思う。
 
+  - traditional macro
+    =traditional-transformer= として実装されている
+  - set! の名前変えよう
+    なぜこれが zanken にあるのか忘れてしまったが・・
+    Env::local_set(), Env::set() の整理を以前に行ったので、それにより解消されているはず
+  - 例外で飛ぶことを前提とした、readerの書き直し
+    number parserのエラーハンドリングが冗長だった
+  - Calling の更新
+    呼び出し規約の整理
+  - whole-macro 復活?
+    呼び出し規約の変更により、実質的に復活
+  - equal のファイルを分ける
+    equality.*
+  - eq hash func をちゃんとする
+    char, bool を考慮
+
 - <2012-12-25 火> builtin 関数をincludeしてみる
 
 - <2012-12-14 金>

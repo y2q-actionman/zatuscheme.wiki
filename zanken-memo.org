@@ -22,19 +22,13 @@
    - Lisp_ptr にフラグいっこいれる
      
 * cleanup
-** traditional macro
-   - lambda 構文みたいに macro-function 構文とか
-   - defmacro は (define hoge (macro-function ()) に展開されればよい
-   - もしくは function->macro! とか・・
 ** keyword の整理
-** set! の名前変えよう
+   intern() で内部関数にアクセスする処理の除去
 ** builtin_numberからnumberに一部移転
    accumulateはたぶん破壊的変更するoperationを入れてまかせた方が速い。
 ** let実装
    - letのbinding listをそのまま解釈するようなvm-opを作れば、組み変えの手間がない?
    - letrec が妙に複雑なのは、変なことしてるせい？
-** 例外で飛ぶことを前提とした、readerの書き直し
-   number parserのエラーハンドリングが冗長
 ** エラー処理
    1. Native Func の型変更とかきなおし
       エラー時のぶっとびをサポート
@@ -42,12 +36,10 @@
    3. warningnと例外を統一して扱う
       restartを入れる？
 ** EOFをまともに扱えるように
-** whole-macro 復活?
 ** 先頭をとりのぞくために、ConsIter を使う
    bind_cons_list の濫用の原因
 ** std::get みたいに list に触るinterface
    nth とか
-** equal のファイルを分ける
 ** bulitin interpreted function を専用の構造体に
    そして、 C++ load を削除
 ** zs_error_arg1 で、関数名や引数を埋めこんだ例外に
@@ -88,13 +80,6 @@
    - 昔のように、keyword.hhを(builtin_keyword.hhとかして)復活させ、"install_builtin_keyword()"とかするか
    - むしろ、組み込み関数を呼ぶためにやってるので、組み込み関数を直接探
      索する方法を用意した方がよいか
-** Calling の更新
-   - Calling :: whole, quoted, evaluated
-   - Return-as :: value, stack, code
-** lisp_ptr を key にとる hash関数用意していいんじゃないのかな
-   (hash値は void* ので OK)
-** eq hash func をちゃんとする
-    char, bool のやつは大丈夫か？
 * multithread
   delay を 使うと thread が立ったら楽しい
 * debuggability
