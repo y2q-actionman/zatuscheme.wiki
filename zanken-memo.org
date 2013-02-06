@@ -2,49 +2,6 @@
 
 * 優先度高
 ** R5RS macro
-   - 最初のkeywordにbindしないように
-   - syntax-rules で vector を取れるように
-   - pattern に syntactic alias が入ってきた時になにが起こるか検証
-   - templateには、展開結果を埋め込んであげないといけない
-     quasiquote的に実装できる?
-   - pattern の調査は事前に
-     check-duplicateの問題は。それはそれで調査。
-     いつ値がsetされたのか確かめないと、変な上書きするかもしれない
-     - 変数を capture する lambda式を static const にしていた。
-       これをやると、一度作られた lambda式は、延々と「最初の」引数を参照し続けることになる。
-   - native function に syntax closure が入ってきちゃう問題
-     対応策
-     - implicit forcing 
-       delay も同じ現象を引き起こすので、それに対処できるかも。
-     - self evaluating な値を wrapしない
-       判定関数をよういする
-     - identifier の eq hashを直す
-       identifier=? のセマンティクスを持つ hash でないといけない。
-   - ellipsis
-     identifier 以外の pattern の並びを上手くあつかえない
-     matching は上手くいっているが、 expand でも同様にしないといけない
-   - alias to alias
-     元環境で bind されていたら、それを持っていくようにした。大丈夫なのか？
-     eval() 側で「書きかえていい環境」を用意するんじゃなく、syntax-rules 内で考え、環境を返すように。
-   - bind to syntactic alias
-     本当に 'syntactic closure 自身に bind' という実装が必要なのだろうか？
-     単に同じ名前の symbol (環境を無視) に bind すればいいんじゃないの
-   - usage-env の let を参照するには？
-     rsc-macro-transformer の semantics が必要?
-     - env hash を eq hash に
-     - 同じものへの alias をまとめるように
-   - bind to syntactic alias (2)
-     やはり、aliasの指す先の環境を書き換えることが必要
-     - macro_test.cc の =aif= の例
-       同じ symbol + 環境を指す syntactic closure だが、
-       片方は alias で、もう片方は式の syntactic closure 。
-       「 alias に bind して環境は書きかえない」だと、この alias に bind しても、
-       後者の syntactic closure から参照できない!
-
-     Env が持つ table は 'symbol <-> Lisp_ptr' のみと仮定してよさそうだ
-     - 「上書きした alias 一覧」を Env 中のどこかに管理し、
-       leave_frame や VM::set_frame() 時に戻す、とか
-       - その環境が lambda に補足されたら? bind 作りなおし?
 ** のこってる関数
    - char-ready?
      - 基本は、O_NONBLOCK付加→fgetc(3)→ungetc(3)→O_NONBLOCK除去
@@ -99,6 +56,8 @@
      protected な default constructor とか
 ** builtin の実装を整理
    プリプロセッサマクロで、 .defs.hh なんかをまとめる
+** syntax-rules での traversal がいくつもある
+   なんか上手くまとめられないか。SAX parserみたいに。
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など

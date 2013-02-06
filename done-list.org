@@ -1,6 +1,70 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 new->old順
+- <2013-02-06 水> まとめて整理
+  - R5RS macro
+    - 最初のkeywordにbindしないように
+      -> 先に判定して、引数 =ignore-ident= に詰めている
+    - syntax-rules で vector を取れるように
+      -> 気合いコピペ実装
+    - pattern に syntactic alias が入ってきた時になにが起こるか検証
+      -> close_to_pattern_variable() で扱っている。そのままスルーする。
+    - templateには、展開結果を埋め込んであげないといけない
+      quasiquote的に実装できる?
+      -> 色々複雑なので手書き
+    - pattern の調査は事前に
+      check-duplicateの問題は。それはそれで調査。
+      いつ値がsetされたのか確かめないと、変な上書きするかもしれない
+      -> check_pattern() 関数
+    - 変数を capture する lambda式を static const にしていた。
+      これをやると、一度作られた lambda式は、延々と「最初の」引数を参照し続けることになる。
+    - native function に syntax closure が入ってきちゃう問題
+      対応策
+      - implicit forcing 
+        delay も同じ現象を引き起こすので、それに対処できるかも。
+      - self evaluating な値を wrapしない
+        判定関数をよういする
+      - identifier の eq hashを直す
+        identifier=? のセマンティクスを持つ hash でないといけない。
+
+      -> alias to alias 問題と同根といえる。
+      close_to_pattern_variable() が構造を destruct し、
+      さらに syntactic closure を二重に包まないようにして対処。
+      別の環境のclosure同士でも、意味的には最初のやつを残せば合ってるはず。
+    - ellipsis
+      identifier 以外の pattern の並びを上手くあつかえない
+      matching は上手くいっているが、 expand でも同様にしないといけない
+      -> 再帰的に結果を map に蓄積するコードに
+    - alias to alias
+      元環境で bind されていたら、それを持っていくようにした。大丈夫なのか？
+      eval() 側で「書きかえていい環境」を用意するんじゃなく、syntax-rules 内で考え、環境を返すように。
+    - bind to syntactic alias
+      本当に 'syntactic closure 自身に bind' という実装が必要なのだろうか？
+      単に同じ名前の symbol (環境を無視) に bind すればいいんじゃないの
+
+      Env が持つ table は 'symbol <-> Lisp_ptr' のみとする。
+      「上書きした alias 一覧」を Env 中のどこかに管理し、leave_frame や VM::set_frame() 時に戻す、とか
+      - その環境が lambda に補足されたら? bind 作りなおし?
+
+      -> bind を伝搬させるような挙動となり、それは健全性に反している、と思う。
+    - usage-env の let を参照するには？
+      rsc-macro-transformer の semantics が必要?
+      -> このときは、usage form の方をcloseして、transformer-envに切り換えて評価していた。
+      それを逆にして、transformer formをcloseし、変換後 code を返すだけにした。
+      これで自然に参照できる。
+    - bind to syntactic alias (2)
+      やはり、aliasの指す先の環境を書き換えることが必要??
+      - macro_test.cc の =aif= の例
+        同じ symbol + 環境を指す syntactic closure だが、
+        片方は alias で、もう片方は式の syntactic closure 。
+        「 alias に bind して環境は書きかえない」だと、この alias に bind しても、
+        後者の syntactic closure から参照できない!
+
+        -> 間違い。これはテストケースのバグと思われる。
+        「syntactic closure の free-names に指定したものは、どの変数を参照するか」という問題。
+        aif の例は、外側に let があるかないかで参照する scope が異なるのかどうかというもの。
+        この場合、 aif に it の参照は閉じるべきだと思う。
+
 - <2012-12-25 火> builtin 関数をincludeしてみる
 
 - <2012-12-14 金>
