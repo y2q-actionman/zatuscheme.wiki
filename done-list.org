@@ -1,7 +1,28 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 new->old順
-- <2013-02-06 水> まとめて整理
+* alpha.2
+** <2013-02-21 木> まとめて整理
+  - R5RS macro
+    おそらく大丈夫だろうということで、多くの構文実装を syntax-rules ベースに移行
+  - intern() で内部関数にアクセスする処理の除去
+    シンボルを導入する箇所だけに残る。それ以外は排除
+  - (未遂) 実行時に使うシンボルは毎回internするんじゃなくて、どこかglobalなところに初期化時に置く
+    intern はほぼ廃絶したので未遂。
+    組み込み関数を呼んだり、組み込み関数を探したりするのが、多くの intern() 使用例だったので
+    それ専用のものを用意した。
+    マクロが入った今、安易にsymbolだけで関数を探すと変になりかねないので、それへの対策も兼ねていた。
+  - (未遂) bulitin interpreted function を専用の構造体に
+    内部構造専用の型を導入し、C++ load() 関数を削除するのが目的だったが、やらず。
+    やっても、ほぼ "read '(define ...)' "と書いている今の形式とほぼ同様の見た目。
+    なのに、専用のreaderを書かないといけないので、なんか格好悪かった。
+  - stack_to_list stack_to_vector を整理
+    勝手にstackを触るので、ZsArgsと一緒にいると、きもちわるい
+    ZsArgs が begin/end を取れるなどの事実を利用し、一掃した。
+  - テストバイナリの暴走を防ぐため、ulimit制限しとく
+    automake での 'make check' で使用される環境にそれを入れた
+
+** <2013-02-06 水> まとめて整理
   - R5RS macro
     - 最初のkeywordにbindしないように
       -> 先に判定して、引数 =ignore-ident= に詰めている
@@ -81,9 +102,10 @@ new->old順
   - eq hash func をちゃんとする
     char, bool を考慮
 
-- <2012-12-25 火> builtin 関数をincludeしてみる
+** <2012-12-25 火>
+  builtin 関数をincludeしてみる
 
-- <2012-12-14 金>
+** <2012-12-14 金>
   - 実行時例外をC++ exceptionに
     それを前提としていない冗長な箇所は、まだ残っている
   - eval() の defaultでpopする動作をあらためる
@@ -93,7 +115,7 @@ new->old順
   - typed-destruct strict mode
     長さの厳密なチェックをする
 
-- <2012-12-04 火>
+** <2012-12-04 火>
   - vm_op_if で使うのを code stack にする
   - leave_frame のところに戻り先envを置く。
     vm env_stack の排除
@@ -102,12 +124,12 @@ new->old順
   - cons list を C++ iterator で回せるように
     proper list でなければ 例外
   
-- <2012-11-30 金>
+** <2012-11-30 金>
   - STL iterator compilant CONS
   - input port, output port を別の型として、Lisp_ptrにlift
     dynamic_cast を除去
 
-- <2012-11-28 水> 色々せいり
+** <2012-11-28 水> 色々せいり
   - typemap
   - Portをc++ stremにする
   - release package は downloads におく
@@ -119,7 +141,8 @@ new->old順
     - ungetc + fflush() ????
     - autoconfでfmemopenまわりを判定して代わりのコードを入れられるように
 
-- <2012-11-14 水> growlist構造体
+** <2012-11-14 水>
+   growlist構造体
 
 * alpha.1
 - <2012-11-06 火> dynamic-wind

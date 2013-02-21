@@ -1,7 +1,6 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 * 優先度高
-** R5RS macro
 ** のこってる関数
    - char-ready?
      - 基本は、O_NONBLOCK付加→fgetc(3)→ungetc(3)→O_NONBLOCK除去
@@ -22,37 +21,20 @@
    - Lisp_ptr にフラグいっこいれる
      
 * cleanup
-** keyword の整理
-   intern() で内部関数にアクセスする処理の除去
 ** builtin_numberからnumberに一部移転
    accumulateはたぶん破壊的変更するoperationを入れてまかせた方が速い。
 ** let実装
    - letのbinding listをそのまま解釈するようなvm-opを作れば、組み変えの手間がない?
    - letrec が妙に複雑なのは、変なことしてるせい？
-** エラー処理
-   1. Native Func の型変更とかきなおし
-      エラー時のぶっとびをサポート
-   2. SRFI-34 例外処理
-   3. warningnと例外を統一して扱う
-      restartを入れる？
 ** EOFをまともに扱えるように
 ** 先頭をとりのぞくために、ConsIter を使う
    bind_cons_list の濫用の原因
 ** std::get みたいに list に触るinterface
    nth とか
-** bulitin interpreted function を専用の構造体に
-   そして、 C++ load を削除
-** zs_error_arg1 で、関数名や引数を埋めこんだ例外に
-   - まず、 type error から
-   - zs_error との継承まわりの気持ち悪いのを解消
-     protected な default constructor とか
 ** builtin の実装を整理
    プリプロセッサマクロで、 .defs.hh なんかをまとめる
 ** syntax-rules での traversal がいくつもある
    なんか上手くまとめられないか。SAX parserみたいに。
-** stack_to_list stack_to_vector を整理
-   勝手にstackを触るので、ZsArgsと一緒にいるときもちわるい
-   ZsArgs と そのiterator の用法で大半は消せないか？
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
@@ -78,11 +60,23 @@
 ** (どうせ)文字の大小無視比較は環境依存
 ** 大文字にするか小文字にするかは C macro か何かで切り替え
 
-** 実行時に使うシンボルは毎回internするんじゃなくて、どこかglobalなところに初期化時に置く
-   - シンボルテーブルの初期化時に与えたり・・
-   - 昔のように、keyword.hhを(builtin_keyword.hhとかして)復活させ、"install_builtin_keyword()"とかするか
-   - むしろ、組み込み関数を呼ぶためにやってるので、組み込み関数を直接探
-     索する方法を用意した方がよいか
+* multithread
+  delay を 使うと thread が立ったら楽しい
+* エラー処理 / debug
+** concept
+   1. Native Func の型変更とかきなおし
+      エラー時のぶっとびをサポート
+   2. SRFI-34 例外処理
+   3. warningnと例外を統一して扱う
+      restartを入れる？
+** 例外でぶっ飛ぶときに、引数情報、関数情報をどうするか
+   1. ギリギリまでpopしない。stack tracerが頑張る。
+   2. 例外クラスに入れる。
+** 障害の原因となったオブジェクトを報告できるように
+** zs_error_arg1 で、関数名や引数を埋めこんだ例外に
+   - まず、 type error から
+   - zs_error との継承まわりの気持ち悪いのを解消
+     protected な default constructor とか
 ** zs_error 再考
    やりたいこと
    - 例外時に一定の箇所にぶっとぶ
@@ -95,13 +89,5 @@
 
    Scheme 例外との親和性も考慮しておくべきか。
    - この場合、try/catchでは VM にフラグたてるくらいにして、メインループで例外を扱うようにすべき。
-* multithread
-  delay を 使うと thread が立ったら楽しい
-* debuggability
-** 例外でぶっ飛ぶときに、引数情報、関数情報をどうするか
-   1. ギリギリまでpopしない。stack tracerが頑張る。
-   2. 例外クラスに入れる。
-** 障害の原因となったオブジェクトを報告できるように
-** テストバイナリの暴走を防ぐため、ulimit制限しとく
 
      
