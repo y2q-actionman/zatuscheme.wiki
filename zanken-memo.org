@@ -1,12 +1,6 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 * 優先度高
-** のこってる関数
-   - char-ready?
-     - 基本は、O_NONBLOCK付加→fgetc(3)→ungetc(3)→O_NONBLOCK除去
-     - unlocked_stdio を使用してスレッド競合で止まる可能性も除去しないといけない？
-       - マルチスレッドをサポートするなら、だが
-       - ftrylockfile(3)
 ** GC
    このとき、ついでに Lisp_ptr の構造を変更
    LispObj からの継承??
