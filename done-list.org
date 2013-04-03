@@ -2,6 +2,9 @@
 
 new->old順
 * HEAD
+** <2013-04-03 水> Number型除去
+   int, double,complex は Lisp_ptr と Token に入れこまれた。
+
 ** <2013-03-06 水> 'char-ready?' を実装した つもり
    現在、 C++ の範囲で出来ることだけしてある。
    ライブラリ依存 (libstdc++) のインターフェイスには降りていっていない。

@@ -9,14 +9,11 @@
 ** 数値まわり
    - integer overflow 対策
    - rationalize などの有理数まわりの実装
-   - int を Lisp_ptr に入れこむ
 
 ** constness support
    - Lisp_ptr にフラグいっこいれる
      
 * cleanup
-** builtin_numberからnumberに一部移転
-   accumulateはたぶん破壊的変更するoperationを入れてまかせた方が速い。
 ** let実装
    - letのbinding listをそのまま解釈するようなvm-opを作れば、組み変えの手間がない?
    - letrec が妙に複雑なのは、変なことしてるせい？
