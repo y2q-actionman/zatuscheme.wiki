@@ -26,6 +26,12 @@
    プリプロセッサマクロで、 .defs.hh なんかをまとめる
 ** syntax-rules での traversal がいくつもある
    なんか上手くまとめられないか。SAX parserみたいに。
+** 数値
+   - number_accumulate かきなおし
+     number_foldl??
+   - wrap_number除去
+     bool も取れる関数にすれば、number_unary側で吸収できる
+
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
