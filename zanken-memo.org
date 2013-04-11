@@ -51,6 +51,8 @@
    (char32_t が UTF-32 の文字だとは、規格で決まっていないのであれだけど)
 ** (どうせ)文字の大小無視比較は環境依存
 ** 大文字にするか小文字にするかは C macro か何かで切り替え
+** macro transformer 手続きにも名前をあげる
+   define-syntax で名前をあげてやりたい。
 
 * multithread
   delay を 使うと thread が立ったら楽しい
