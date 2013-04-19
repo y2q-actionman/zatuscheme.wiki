@@ -9,8 +9,6 @@
 ** 数値まわり
    - rationalize などの有理数まわりの実装
 
-** R5RS pitfalls を倒す
-
 ** constness support
    - Lisp_ptr にフラグいっこいれる
      
