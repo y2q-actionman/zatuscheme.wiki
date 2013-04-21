@@ -2,6 +2,9 @@
 
 new->old順
 * HEAD
+** <2013-04-21 日> rationalize
+   Wikipedia から連分数展開を参照し、それを使用
+   http://en.wikipedia.org/wiki/Continued_fraction#Infinite_continued_fractions
 ** <2013-04-19 金> 有理数型
    rational.* を追加。
    ついでに、整数オーバーフロー確認を有理数型で扱うこととし、普通の整数
