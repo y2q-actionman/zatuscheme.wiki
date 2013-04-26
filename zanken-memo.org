@@ -1,14 +1,6 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 * 優先度高
-** GC
-   このとき、ついでに Lisp_ptr の構造を変更
-   LispObj からの継承??
-   - 第一 field に tag だけ保持。
-     これをアクセスする関数は絶対に virtual にしないこと!!
-** 数値まわり
-   - rationalize などの有理数まわりの実装
-
 ** constness support
    - Lisp_ptr にフラグいっこいれる
      
