@@ -3,7 +3,11 @@
 * 優先度高
 ** constness support
    - Lisp_ptr にフラグいっこいれる
-     
+** 簡単に例外系を整理
+   - repl での eval を ignore-errors で囲むような
+   - srfiから乖離しないように
+   - ネイティブ関数呼び出しの例外をうまく拾って投げ直せば、個々の生関数
+     に名前を持たせなくてすむ
 * cleanup
 ** let実装
    - letのbinding listをそのまま解釈するようなvm-opを作れば、組み変えの手間がない?
