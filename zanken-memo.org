@@ -1,8 +1,6 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 * 優先度高
-** constness support
-   - Lisp_ptr にフラグいっこいれる
 ** 簡単に例外系を整理
    - repl での eval を ignore-errors で囲むような
    - srfiから乖離しないように
@@ -11,6 +9,8 @@
 ** 最低限のsrfi
    - srfi-0
    - 例外系 (srfi-18, srfi-23, srfi-34)
+** case sensitivity
+   - case変更でテストが壊れると面倒なので、ある程度scheme化する。
 
 * cleanup
 ** let実装
@@ -25,6 +25,8 @@
    プリプロセッサマクロで、 .defs.hh なんかをまとめる
 ** syntax-rules での traversal がいくつもある
    なんか上手くまとめられないか。SAX parserみたいに。
+** symbol
+** VMを明示的に生成
 
 * gcc 4.7
 ** non-static initializer を適用
@@ -52,6 +54,8 @@
 ** 大文字にするか小文字にするかは C macro か何かで切り替え
 ** macro transformer 手続きにも名前をあげる
    define-syntax で名前をあげてやりたい。
+** constness support
+   - Lisp_ptr にフラグいっこいれる
 
 * multithread
   delay を 使うと thread が立ったら楽しい
