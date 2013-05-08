@@ -12,6 +12,7 @@
 ** case sensitivity
    - case変更でテストが壊れると面倒なので、ある程度scheme化する。
    - tmpfile(3) 相当を追加
+   - exit で戻り値を返せるように
 
 * cleanup
 ** let実装
