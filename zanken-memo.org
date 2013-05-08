@@ -11,6 +11,7 @@
    - 例外系 (srfi-18, srfi-23, srfi-34)
 ** case sensitivity
    - case変更でテストが壊れると面倒なので、ある程度scheme化する。
+   - tmpfile(3) 相当を追加
 
 * cleanup
 ** let実装
