@@ -2,6 +2,10 @@
 
 new->old順
 * HEAD
+** <2013-04-24 水> GC
+   結局、Lisp_ptrの構造そのままに実装
+** <2013-04-22 月> rationalize
+   連分数展開で実装
 ** <2013-04-21 日> rationalize
    Wikipedia から連分数展開を参照し、それを使用
    http://en.wikipedia.org/wiki/Continued_fraction#Infinite_continued_fractions
