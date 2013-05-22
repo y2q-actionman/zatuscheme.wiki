@@ -12,6 +12,11 @@
      - builtin_syntax_test.scm
      - builtin_vector_test.scm
      - quasiquote.scm
+   - unwinding
+     evalループで扱うべき
+     - VMop以外の実行はせずにcodeをpopしていく。
+     - VMopならやってみる。各VMopは、自分が"元に戻す系"なら仕事をする。
+     - call/ccからの戻りもまたぐ必要がある(はず)なので、VM外のglobalなフラグを持つべき。
 ** 最低限のsrfi
    - srfi-0
    - 例外系 (srfi-18, srfi-23, srfi-34)
