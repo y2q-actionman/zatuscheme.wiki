@@ -22,6 +22,10 @@
      raiseと同じ動的環境で扱う必要がある。
      dynamic-wind を先にやってはいけない。
      (raise ...) -> 例外ハンドラ起動 -> 必要ならunwind、 となる？？
+   - substring のバグ
+     range チェックしてない。
+     組込み interpreted 関数での例外報告機構が必要
+     internal-assertとか？
 ** 最低限のsrfi
    - srfi-0
    - 例外系 (srfi-18, srfi-23, srfi-34)
