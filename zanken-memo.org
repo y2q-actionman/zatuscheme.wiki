@@ -9,28 +9,16 @@
    - case変更でテストが壊れると面倒なので、ある程度scheme化する。
    - tmpfile(3) 相当を追加
    - exit で戻り値を返せるように
-** evalを再帰させると壊れる
-   今の実装ではあたり前だが、このせいで load が動かない。
-   eval再帰をしっかり取りのぞくか、例外系の仕組みを応用するか。
-
-** procflag処理
-   leaving flag, returning flag を一箇所で扱う
-   enter_frame()
 
 * cleanup
-** let実装
-   - letのbinding listをそのまま解釈するようなvm-opを作れば、組み変えの手間がない?
-   - letrec が妙に複雑なのは、変なことしてるせい？
+** Tokenizer整理
+   Tokenの中でunionで持ってる型を、Lisp_ptrにしちゃう。
+   NotationをLisp_ptrに持たせるくらいで、問題なくできそうなのだが。
 ** EOFをまともに扱えるように
-** 先頭をとりのぞくために、ConsIter を使う
-   bind_cons_list の濫用の原因
-** std::get みたいに list に触るinterface
-   nth とか
 ** builtin の実装を整理
    プリプロセッサマクロで、 .defs.hh なんかをまとめる
 ** syntax-rules での traversal がいくつもある
    なんか上手くまとめられないか。SAX parserみたいに。
-** symbol
 ** VMを明示的に生成
 ** 引数のバリエーションがある関数のハンドリング
    内部関数を定義して分けてしまってもよいかも

@@ -2,6 +2,18 @@
 
 new->old順
 * HEAD
+** <2013-06-19 水> cleanup まとめ
+   - evalを再帰させると壊れる
+     再帰を「慎重に」除いた。
+   - procflag処理
+     letの非native化に伴い、Entering flag はなくなって一気に整理された。
+   - let実装
+     R5RS定義をそのまま採用
+   - std::get みたいに list に触るinterface
+     結構昔に、 nth_cons_list とか作ってた。
+   - 先頭をとりのぞくために、ConsIter を使う
+     nth_cons_list にしたり。
+   
 ** <2013-06-06 木> error handling
    - srfi-23, srfi-34
    - repl での eval を ignore-errors で囲む
