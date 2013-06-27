@@ -1,28 +1,10 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 * 優先度高
-** 最低限のsrfi
-   - srfi-0
-** case sensitivity
-   - strcasecmp(3) の代替を用意?
-     - autoconf で
-   - case変更でテストが壊れると面倒なので、ある程度scheme化する。
-   - tmpfile(3) 相当を追加
-   - exit で戻り値を返せるように
 
 * cleanup
-** Tokenizer整理
-   Tokenの中でunionで持ってる型を、Lisp_ptrにしちゃう。
-   NotationをLisp_ptrに持たせるくらいで、問題なくできそうなのだが。
 ** EOFをまともに扱えるように
-** builtin の実装を整理
-   プリプロセッサマクロで、 .defs.hh なんかをまとめる
-** syntax-rules での traversal がいくつもある
-   なんか上手くまとめられないか。SAX parserみたいに。
 ** VMを明示的に生成
-** 引数のバリエーションがある関数のハンドリング
-   内部関数を定義して分けてしまってもよいかも
-   先頭が使えない文字のシンボルにバインドするとか、'%'とか, 'zs-'とか
 
 * gcc 4.7
 ** non-static initializer を適用
@@ -41,46 +23,21 @@
 ** autoconf で __cplusplus を見てC++0xコンパイラ判定
 ** -Winlineつけてコードサイズを調整
 ** やっぱり-Wswitch-enumをやめる？
-** function_traits的なものを使った簡単な組み込み関数実装
-** R5RSの例に沿った数の実装
-** wchar_t 化
-   R6RSを觀ると、Unicode対応のために char32_t にしていくのもいいかもしれんが
-   (char32_t が UTF-32 の文字だとは、規格で決まっていないのであれだけど)
-** (どうせ)文字の大小無視比較は環境依存
-** 大文字にするか小文字にするかは C macro か何かで切り替え
 ** macro transformer 手続きにも名前をあげる
    define-syntax で名前をあげてやりたい。
 ** constness support
    - Lisp_ptr にフラグいっこいれる
 
+* 内部文字列
+** case sensitivity
+   - strcasecmp(3) の代替を用意?
+     - autoconf で
+** wchar_t 化
+   R6RSを觀ると、Unicode対応のために char32_t にしていくのもいいかもしれんが
+   (char32_t が UTF-32 の文字だとは、規格で決まっていないのであれだけど)
+** (どうせ)文字の大小無視比較は環境依存
+** 大文字にするか小文字にするかは C macro か何かで切り替え
+
 * multithread
   delay を 使うと thread が立ったら楽しい
-* エラー処理 / debug
-** concept
-   1. Native Func の型変更とかきなおし
-      エラー時のぶっとびをサポート
-   2. SRFI-34 例外処理
-   3. warningnと例外を統一して扱う
-      restartを入れる？
-** 例外でぶっ飛ぶときに、引数情報、関数情報をどうするか
-   1. ギリギリまでpopしない。stack tracerが頑張る。
-   2. 例外クラスに入れる。
-** 障害の原因となったオブジェクトを報告できるように
-** zs_error_arg1 で、関数名や引数を埋めこんだ例外に
-   - まず、 type error から
-   - zs_error との継承まわりの気持ち悪いのを解消
-     protected な default constructor とか
-** zs_error 再考
-   やりたいこと
-   - 例外時に一定の箇所にぶっとぶ
-   - 例外の文脈を取得
 
-   例外の文脈？
-   1. 例外型階層を用意して、catch()のハンドラをかいて分岐
-   2. 唯一のerror型を高機能にして、なんかフラグでも置いて分岐
-   これは、例外の use case を見て検討
-
-   Scheme 例外との親和性も考慮しておくべきか。
-   - この場合、try/catchでは VM にフラグたてるくらいにして、メインループで例外を扱うようにすべき。
-
-     

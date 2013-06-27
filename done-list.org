@@ -2,6 +2,23 @@
 
 new->old順
 * HEAD
+** <2013-06-27 木> cleanup まとめ
+   - srfi-0
+   - テストのscheme化
+     case変更でテストが壊れると面倒。
+   - tmpfile(3)相当
+   - exit で終了ステータスを返せるように
+   - Tokenizer整理
+     Token型はなくなり、Lisp_ptrに統合された。
+   - .scm inclusion
+   - 引数のバリエーションがある関数
+     native 関数はほぼ引数固定に。
+     .scm でデフォルト引数を付加する。
+   - 例外型整理・・というよりなくした。
+     文字列しか飛んでこない。どうせcondition型もないので。
+   - (なし) syntax-rules での traversal をまとめる
+     微妙なハンドラばかり増えて、うれしくない。
+
 ** <2013-06-19 水> cleanup まとめ
    - evalを再帰させると壊れる
      再帰を「慎重に」除いた。
