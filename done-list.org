@@ -18,6 +18,9 @@ new->old順
      文字列しか飛んでこない。どうせcondition型もないので。
    - (なし) syntax-rules での traversal をまとめる
      微妙なハンドラばかり増えて、うれしくない。
+   - EOFをまともに扱えるように
+     - tokenize() -> EOF にいったら EOFを返す。
+     - read() -> list等の中で EOF だとエラー。さもなくば EOF を返す。
 
 ** <2013-06-19 水> cleanup まとめ
    - evalを再帰させると壊れる
