@@ -25,10 +25,10 @@
 * 最適化
 ** inline関数はヘッダでinline宣言しとく
 ** デバッグ関数に attribute cold を付けて回る遊び
-
 ** undefined/uninitialized な値の初期化をサボる
 ** -Winlineつけてコードサイズを調整
-
+** throwする関数を作る
+   バイナリサイズ的に、現場で throw するよりも noreturn な関数を呼んだ方がいい。
 
 * 内部文字列
 ** case sensitivity
