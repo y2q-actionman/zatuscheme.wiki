@@ -2,6 +2,13 @@
 
 new->old順
 * HEAD
+** <2013-07-02 火> cleanup
+- throwする関数を作る
+  バイナリサイズ的に、現場で throw するよりも noreturn な関数を呼んだ方がいい。
+- 型名の命名規約を統一する
+  - class :: UpperCamelCase. (除: Lisp_ptr)
+  - struct :: 全裸な型. UpperCamelCase. (除: to_type<>)
+  - enum :: 全て enum class. UpperCamelCase.  (除: Ptr_tag)
 ** <2013-06-27 木> cleanup まとめ
    - srfi-0
    - テストのscheme化

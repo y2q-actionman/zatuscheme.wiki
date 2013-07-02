@@ -1,9 +1,7 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
 * 優先度高
-
 * cleanup
-
 * gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
@@ -13,7 +11,6 @@
 
 * 優先度低
 ** std::string排除計画。
-** 型名の命名規約を統一する
 ** gcov対応
 ** autoconf で __cplusplus を見てC++0xコンパイラ判定
 ** やっぱり-Wswitch-enumをやめる？
@@ -27,8 +24,6 @@
 ** デバッグ関数に attribute cold を付けて回る遊び
 ** undefined/uninitialized な値の初期化をサボる
 ** -Winlineつけてコードサイズを調整
-** throwする関数を作る
-   バイナリサイズ的に、現場で throw するよりも noreturn な関数を呼んだ方がいい。
 
 * 内部文字列
 ** case sensitivity
