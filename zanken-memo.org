@@ -10,7 +10,6 @@
    - 文字列からstring/symbolのどっちにするかで使ってもいいかも
 
 * 優先度低
-** std::string排除計画。
 ** gcov対応
 ** autoconf で __cplusplus を見てC++0xコンパイラ判定
 ** やっぱり-Wswitch-enumをやめる？
