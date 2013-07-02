@@ -12,6 +12,8 @@ new->old順
 - inline関数のinline宣言
   header では一切宣言しないことにした。どう定義されても関係ないだろう・・
   (inline があったら、 .i.hh にある、というのは分かりやすいかもしれんが)
+- macro transformer 手続きにも名前をあげる
+  vm_op_define (旧 vm_op_local_set) であげることに
 
 ** <2013-06-27 木> cleanup まとめ
    - srfi-0
