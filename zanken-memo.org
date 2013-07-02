@@ -19,11 +19,13 @@
 ** やっぱり-Wswitch-enumをやめる？
 ** macro transformer 手続きにも名前をあげる
    define-syntax で名前をあげてやりたい。
+   -> vm_op_local_set であげるのがよさそう。
 ** constness support
    - Lisp_ptr にフラグいっこいれる
 
 * 最適化
 ** inline関数はヘッダでinline宣言しとく
+   むしろ逆か？
 ** デバッグ関数に attribute cold を付けて回る遊び
 ** undefined/uninitialized な値の初期化をサボる
 ** -Winlineつけてコードサイズを調整
