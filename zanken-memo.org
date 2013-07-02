@@ -20,6 +20,8 @@
 ** macro transformer 手続きにも名前をあげる
    define-syntax で名前をあげてやりたい。
    -> vm_op_local_set であげるのがよさそう。
+      vm_op_local_set -> vm_op_define
+      vm_op_macro_call -> vm_op_reevaluate
 ** constness support
    - Lisp_ptr にフラグいっこいれる
 
