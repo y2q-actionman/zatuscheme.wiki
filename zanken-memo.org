@@ -12,6 +12,10 @@
 * 優先度低
 ** gcov対応
 ** autoconf で __cplusplus を見てC++0xコンパイラ判定
+   - autoconf :: AC_CONFIG_MACRO_DIR
+     http://www.gnu.org/savannah-checkouts/gnu/autoconf/manual/autoconf-2.69/html_node/Input.html#Input
+   - macro :: ax_cxx_compile_stdcxx_11
+     https://www.gnu.org/software/autoconf-archive/ax_cxx_compile_stdcxx_11.html
 ** やっぱり-Wswitch-enumをやめる？
 ** macro transformer 手続きにも名前をあげる
    define-syntax で名前をあげてやりたい。
