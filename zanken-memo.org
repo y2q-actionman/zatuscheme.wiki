@@ -26,8 +26,6 @@
    - Lisp_ptr にフラグいっこいれる
 
 * 最適化
-** inline関数はヘッダでinline宣言しとく
-   むしろ逆か？
 ** デバッグ関数に attribute cold を付けて回る遊び
 ** undefined/uninitialized な値の初期化をサボる
 ** -Winlineつけてコードサイズを調整

@@ -9,6 +9,10 @@ new->old順
   - class :: UpperCamelCase. (除: Lisp_ptr)
   - struct :: 全裸な型. UpperCamelCase. (除: to_type<>)
   - enum :: 全て enum class. UpperCamelCase.  (除: Ptr_tag)
+- inline関数のinline宣言
+  header では一切宣言しないことにした。どう定義されても関係ないだろう・・
+  (inline があったら、 .i.hh にある、というのは分かりやすいかもしれんが)
+
 ** <2013-06-27 木> cleanup まとめ
    - srfi-0
    - テストのscheme化
