@@ -21,8 +21,6 @@
    - Lisp_ptr にフラグいっこいれる
 
 * 最適化
-** (?) デバッグ関数に attribute cold を付けて回る遊び
-** undefined/uninitialized な値の初期化をサボる
 ** -Winlineつけてコードサイズを調整
 
 * 内部文字列

@@ -2,6 +2,13 @@
 
 new->old順
 * HEAD
+** <2013-07-03 水> cleanup
+- (なし) デバッグ関数に attribute cold を付けて回る遊び
+- undefined/uninitialized な値の初期化をサボる
+  一箇所発見した。
+- Passing::quote 時の Variadic call
+  規約を変更。この時は、native関数でも list が渡ってくる。
+  Passing::whole をいくつか追い出せた。
 ** <2013-07-02 火> cleanup
 - throwする関数を作る
   バイナリサイズ的に、現場で throw するよりも noreturn な関数を呼んだ方がいい。
