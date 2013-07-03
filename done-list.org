@@ -2,6 +2,21 @@
 
 new->old順
 * HEAD
+** <2013-07-04 木> 大文字、小文字
+   以下のように決定
+   - identifier :: 小文字。 =ZS_IDENTIFIER_CASE= マクロ。
+                   configure では指定できない。
+                   これを大文字にしようとすると、埋め込みリテラルを
+                   全部置きかえることになり、面倒なため。
+                   C++11リテラルが使えれば、楽になる可能性はあるかも。
+   - case-insensitive 文字比較 :: zs_case.hh の =zs_charcasecmp()=
+   - case-insensitive 文字列比較 :: zs_case.hh の =zs_strcasecmp()=
+        この代替実装では、 =tolower= を使用している。
+   - =tolower= の使用箇所
+     この二箇所のみ
+     1. zs_case 内 (=ZS_IDENTIFIER_CASE=, =zs_strcasecmp=)
+     2. Scheme の =tolower= 実装。
+
 ** <2013-07-03 水> cleanup
 - (なし) デバッグ関数に attribute cold を付けて回る遊び
 - undefined/uninitialized な値の初期化をサボる
@@ -12,6 +27,7 @@ new->old順
 - autoconf で __cplusplus を見てC++0xコンパイラ判定
   ax_cxx_compile_stdcxx_11 を使用
   https://www.gnu.org/software/autoconf-archive/ax_cxx_compile_stdcxx_11.html
+
 ** <2013-07-02 火> cleanup
 - throwする関数を作る
   バイナリサイズ的に、現場で throw するよりも noreturn な関数を呼んだ方がいい。
