@@ -9,6 +9,9 @@ new->old順
 - Passing::quote 時の Variadic call
   規約を変更。この時は、native関数でも list が渡ってくる。
   Passing::whole をいくつか追い出せた。
+- autoconf で __cplusplus を見てC++0xコンパイラ判定
+  ax_cxx_compile_stdcxx_11 を使用
+  https://www.gnu.org/software/autoconf-archive/ax_cxx_compile_stdcxx_11.html
 ** <2013-07-02 火> cleanup
 - throwする関数を作る
   バイナリサイズ的に、現場で throw するよりも noreturn な関数を呼んだ方がいい。
