@@ -12,6 +12,14 @@
 
 * 優先度低
 ** gcov対応
+   - /coverage なるディレクトリ作成
+   - -fprofile-dir -ftest-coverage 付き専用ビルド。
+     main は test/zs_test_main.cc とほぼ同じでよい。
+   - /coverage に profile を吐かせる。 (-fprofile-dir)
+   - 起動時は、test/ 以下の全ての .scm を load して実行する。
+   - あとは gcov を呼ぶだけ。
+   - 'make coverage' で上記を一発起動
+
 ** -Wswitch-enum の適用範囲を拡大
 ** (?) constness support
    - Lisp_ptr にフラグいっこいれる
