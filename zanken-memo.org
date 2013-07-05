@@ -20,12 +20,12 @@
    - あとは gcov を呼ぶだけ。
    - 'make coverage' で上記を一発起動
 
-** -Wswitch-enum の適用範囲を拡大
 ** (?) constness support
    - Lisp_ptr にフラグいっこいれる
 
 * 最適化
 ** -Winlineつけてコードサイズを調整
+** ZsArgs& を渡すように？
 
 * (?) 内部文字列
 ** (?) wchar_t 化

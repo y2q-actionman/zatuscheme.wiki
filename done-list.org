@@ -2,6 +2,9 @@
 
 new->old順
 * HEAD
+** <2013-07-05 金> cleanup
+   - -Wswitch-enum
+     いくつかの if/else 連鎖を、 switch に置きかえ。
 ** <2013-07-04 木> 大文字、小文字
    以下のように決定
    - identifier :: 小文字。 =ZS_IDENTIFIER_CASE= マクロ。
