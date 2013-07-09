@@ -1,10 +1,5 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
-* 優先度高
-* cleanup
-  - quasiquote
-    - syntax-rules 化
-    - 拡張: 二引数以上受理。quasiquoteを子にmapする必要が減るはず。
 * (?) gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
@@ -27,7 +22,6 @@
    - Lisp_ptr にフラグいっこいれる
 
 * 最適化
-** -Winlineつけてコードサイズを調整
 ** ZsArgs& を渡すように？
 
 * (?) 内部文字列

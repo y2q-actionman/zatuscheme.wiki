@@ -2,6 +2,10 @@
 
 new->old順
 * HEAD
+** <2013-07-10 水> cleanup
+   - quasiquote syntax-rule化
+   - Winline 調整
+     Lisp_ptr::get<> のチェックを assert 化
 ** <2013-07-05 金> cleanup
    - -Wswitch-enum
      いくつかの if/else 連鎖を、 switch に置きかえ。
