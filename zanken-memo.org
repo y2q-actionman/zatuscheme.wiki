@@ -23,6 +23,11 @@
 
 * 最適化
 ** ZsArgs& を渡すように？
+** GC頻度調整
+** Lisp_ptr 変更
+   内部サイズ同一化: eqがpudding無視に
+   eq_internal を inline
+   Lisp_ptr の int wrap 部分を共通化
 
 * (?) 内部文字列
 ** (?) wchar_t 化
