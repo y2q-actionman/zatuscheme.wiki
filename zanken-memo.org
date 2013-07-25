@@ -1,5 +1,10 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
+* 優先度高
+** %prog1 修正。
+  使用箇所では、 multiple-value-prog1 相当が必要
+  multiple-value-list を作るか、 vm_op_save_values_and_enter を復活させるか
+
 * (?) gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
