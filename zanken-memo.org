@@ -31,6 +31,8 @@
 
 ** 環境を返す関数の書き直し
    - 環境を取って返す interpreted 関数にできるはず
+   - (define (HOGE-env) (%current-environment))
+   - lambda を定義した段階で、そいつは環境を閉じたはずなので、それを取り出せばよい。
 
 * 最適化
 ** ZsArgs& を渡すように？
