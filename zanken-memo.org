@@ -29,6 +29,9 @@
 ** (?) constness support
    - Lisp_ptr にフラグいっこいれる
 
+** 環境を返す関数の書き直し
+   - 環境を取って返す interpreted 関数にできるはず
+
 * 最適化
 ** ZsArgs& を渡すように？
 ** GC頻度調整
