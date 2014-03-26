@@ -8,6 +8,10 @@
   それっぽい関数全てでやる必要がある。
   事前検査するか、 fptestexcept で domain error 拾うか。
 
+* cleanup
+** Continuation型
+   これを排除して、 const VM* を callable object にする？
+
 * (?) gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
