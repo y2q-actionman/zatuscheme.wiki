@@ -2,6 +2,15 @@
 
 new->old順
 * HEAD
+** <2014-03-31 月> やってたこと
+   - %multiple-value-prog1 を実装
+   - 複素数 fallback. fetestexcept で domain error を拾う。
+   - Continuation 型を削除。 VM を Lisp_ptr に詰められるように
+   - eq_internal を inline 化
+   - Lisp_ptr の int wrap 部分を共通化
+     enable_if 無双のこと
+   - 環境を返す関数 (やらなかった)
+     interpreted 関数は環境を立てるので、外の環境を返せないはず
 ** <2013-07-10 水> cleanup
    - quasiquote syntax-rule化
    - Winline 調整
