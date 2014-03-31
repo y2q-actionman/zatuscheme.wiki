@@ -217,27 +217,6 @@ zatuscheme は、 R5RS 準拠の Scheme インタプリタです。C++11 で記�
     =code= が空となり、評価が終了します。
     =return_value= を見れば、評価の結果が得られます。
 
-** 内部命令一覧
-現在実装されている、内部命令をまとめました。
-
-- =arg_push= :: =return_value= を、 =stack= に移動させる。オペレータ呼
-              び出しの引数に使われる。
-- =reevaluate= :: =return_value= を、 =code= に移動させる。マクロ展開
-		  の結果を評価するのに使われる。
-- =call= :: 前述のように、オペレータ呼び出しの前処理をする。
-- =proc_enter= :: 前述のように、実際のオペレータ呼び出しを行う。
-- =leave_frame= :: 環境を元に戻す。オペレータ呼び出しから返る時に使用する。
-- =replace_vm= :: 継続の呼び出しを行う。
-- =restore_values= :: =code= の先頭を =return_value= に移動させる。
-     =dynamic-wind= で、 =return_value= の値を保存するのに使用する。
-- =move_values= :: =return_value= を、 複数戻り値を考慮して =stack=
-		   に移動させる。 =call-with-values= で使われる。
-- =if= :: =if= の実装に使われる。
-- =set= :: =set!= の実装に使われる。
-- =define= :: =define= の実装に使われる。
-- =stack_splicing= :: =unquote-splicing= の実装に使われる。
-- =raise= :: 例外を発生させる。
-
 * 環境の実装
 ** 構造
 環境の実装は =Env= クラス (=env.hh=) です。構造は単純で、 C++0x の
