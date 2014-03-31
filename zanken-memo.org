@@ -1,5 +1,7 @@
 ;; -*- mode: org; coding: utf-8 -*-
 
+* 優先度高
+** 数学関数のテストを増やす  
 * (?) gcc 4.7
 ** non-static initializer を適用
    - Function::Arginfo など
