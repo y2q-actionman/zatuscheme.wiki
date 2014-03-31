@@ -1,4 +1,4 @@
-#+TITLE: zatuscheme 実装メモ
+#+TITLE: zatuscheme version beta release note
 #+AUTHOR: y2q-actionman
 #+DATE: <2014-03-31 月>
 
