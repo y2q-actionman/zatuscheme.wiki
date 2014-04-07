@@ -1,0 +1,456 @@
+古いメモの抜き出し
+
+* <2011-03-23>
+std::arrayはpodなのでそっちをつかうこと’
+consをpodにする。podにしたほうがやはりベタバイナリに出来やすそうだ
+Lambda Listをコンパイルするのをちょっと考える・・
+     まず、tree構造を取ってdestructuringする能力を実現するには、tree的な構造を組み込まないといけない・・
+     例えば、interpreterで動作するdestructuring-bindでも、毎回でかい構造体にLisp_ptrを転写するのか？？
+     といっても、defunのlambda listはなんか構造化して取っておきたい気も
+     結論
+          lambda list も interpreted/compiled の両方が用意されるべきか？
+          作ったtraitsは使える
+               ビット演算は普通の+-にして、traitsをextern constで公開しちゃっていい気もするが
+          とりあえず、毎回Lisp_ptrを読み直すinterpreted lambda listを作る。
+               そこでの知見をいかしてcompiled lambda listを際設計する
+          現行のOperator::prologueはやってることがおかしいので直す
+               lambda listとしてvector<Lisp_ptr>を使おうとしてるのもおかしいしね
+               ここはあきらめてvirtual-func + unique_ptr で lambda listもたすか
+          install-lambda-list-keywords()
+_impl.hh -> .icc とか .impl.hh とか .i.hh とか
+switch_to っていう名前をやめて callとかにする
+
+* <2011-03-23> C++への以降
+[2/2]
+
+# C++への移行
+
+なんとなくC99で書いていたが、別にC++でもいいんじゃないかという気がしてきたので考えをまとめておく
+
+## C++にする利点
+
+- 暗黙のconst 付きへの変換が効く
+- 構造体を定義してその構造体べったりの関数を定義する、という場合にそれを明示できる
+  こういうパターン
+      struct Hoge {...}; Hoge* Hoge_alloc(void); Hoge_do_something(Hoge*);
+- templateやoverloadはけっこううれしい
+
+## C++にする欠点 or C++にしても意味がないこと
+
+- なんとなく記述が増えがち
+- 今回はそんなに型検査の必要を感じない
+  - 自分でやってるから
+  - 以外とCのプロトタイプ宣言周りでカバーしてくれる
+  - 本当に欲しい所（void*とか、怪しい生メモリアクセス）にはどうせ無力
+  - そもそもキャストして型を捨てた末になんの保証もないのはどっちも一緒
+  - Cの型システムがやばいのは
+    - 互換型が通ってしまう
+    - iterator/monica (MC++D用語) として大活躍のポインタが、「指してる先のサイズ」しかしらない。余裕でoverrunner
+    - なんかgeneric/polymorphicなことをやろうとすると、void*に突っ込むなどして型を捨てないといけない
+- 「動的な機能」を生かせる場面がない
+  - virtual, exception, RTTI
+- メモリ管理をこっちでやらせてもらえない場合がある
+- I/O と locale が使えない
+- hash-tableがない
+- C99との互換性がない場面がある
+  - 初期化構文
+  - variable length array
+  - 構造体の0長配列
+- 言語自体の勉強にはまりそう ;)
+
+## 結
+
+- C89
+  *compile anywhere*を地でいくならこれなんだろうけど、どうにもこうにも。
+- C99
+  いいバランスだと思う。Cでやるならこれがいい。
+- C++98/03
+  「今さらこれで書きたくない」っていうのが正直な感想
+- C++0x
+  C++使うならこっちでやりたい所だが、現状コンパイラ依存になるのが目に見えている。
+- C1x
+  gets() がないことでおなじみ
+
+・・どうせ個人プロジェクトであり、*まだ可搬性とか言うレベルじゃない*ので、もう処理系依存でつっ走っていいんじゃないか。
+
+以上をもってC++0xを採用してみるという結論に達した。ただし、以下の機能は使用する場面を限定する。
+- virtualと動的多態
+- 例外
+  ライブラリが投げてきたときの対処をするにとどめる。
+  つまり、std::unexpected() とかにブツを仕込んで置くだけです。
+- RTTI
+  禁止
+- C++ locale と iostream
+  使わない。cstdioを使う
+- hash-table
+  自作？
+
+* <2011-02-22> memo
+C99 inline, _Boolをつかっていこう
+iconv_bufferのerrno仕様やエラー処理等をまとめておく’
+
+Any -> Long_ptr
+Immediate -> VM_word 型 (or enum class)化
+総称書き出し operator<< のサポート
+リスト書き出しは別にサポートすべき。lispのdescribeとは別
+いくつかの型でtype_traits + static_assertで、PODやサイズの保障を
+strtol / strtod / std::stringstream と operator >> と failbit
+     意外と使いづらい。
+     integerは現行のままでもよさそう。
+          BigNumを作るならば、今の自前ルーチンを持って生きたい気もするが・・
+     浮動小数に使う場合は使えそう
+          この場合は、整数オーバーフローチェックが邪魔になる
+     やはり、パーザは自前で用意しつつ、最後の変換をC関数に任せる形式か
+          パーザ関数は「受け入れられた文字数」を決めることに注力
+          Lispとして受け入れられる文字列を、C関数で変換
+enum classをbitset的に使うには・・？
+readtableやstreamにlocaleを持たす?
+     readtableのtoupperを加速したい
+     characterで system localeをexternしたり、toupper出しちゃったり？
+     いや、システム情報を取るヘッダを作り、そこにlocaleの初期化共々いれてしまおう
+     lisp_ptr_fwd.hhも
+複数のencodingに対応するというお節介は止めておくか・・
+     未知のencoding = extended-charという手はどうだろう。規格的にOKなら、の話だが
+
+* <2011-02-17> 古いメモ
+## [日記]
+# [2011-01-24]
+  （ちび手帳からのoutsource）
+  readtable -> たいてい読み -> 平衡木(AA木)？
+  symtable -> 読み書き -> 自己組織木(spray木)？
+  <search.h> の hsearch, tsearchは・・
+  使い辛い＆walk出来ないというわけで、自前hash-table作るか
+  hash関数 - crypt系を流用
+    暗号的なやつ: MD5, SHA-224, md5deep, Whirlpool
+    しかし散ればいいので、murmurhash にするか。incrementalに使おう
+  評価器
+    辞書（環境）スタック - symbol table
+    RAS - program counter. 実行コードlistへのポインタ
+    スタック - 引数の受け渡し。関数呼び出し器がこれを見て辞書に入れる
+    コンパイル：辞書を使って引く手間を省き、スタックへの直接アクセスや
+                内部レジスタの数値に切り替える
+    他に・・global環境辞書, Dynamic Variable, package list
+  Native Func
+    第一引数に環境、あとはlisp_ptrでも積めばよさそう
+# [2011-01-24]
+  2.3.5のtokenのpattern
+  下二つ以外は適当に受け付けることにしたが、package-marker + 数字の場合が・・
+  やはり数値パーザかますか? それとも数値パーズ中にpackage-marker引っかかったら
+  強制的に落とすか？
+  少なくとも、package-nameに数値を入れられるのはまずい
+  lisp_ptrのbitをreader_errorで予約する？
+  reader.c内ではconsのnilを返して、tag bit 07u はerrorに予約？
+# [2011-01-21]
+  packageは、かつて作ったcharポインタをキャッシュする技がつかえるか？
+  hash-tableなら要らないが
+# [2011-01-20]
+  fixnum -> シフトしたポインタ
+  bignum -> intmax_t
+  でいい気がする
+# [2011-01-19]
+  potential number は手間の割につまらなそうなので放置・・
+  symbol実装には、symbolのみならずpackageも要る・・？
+# [2011-01-15]
+del文字をsemi-stanard-charに入れたいんだが・・
+  - '\x7f' は環境依存かもしれない。ていうか書けない
+  - '\u007f' は書けない。規格で。
+  あきらめました
+# [2011-01-14]
+- lisp_ptr_t の bitpatten
+  wchar_tを使うなら、bitを拝借できんので、諦めてポインタにする
+  fixnumの下の桁が0なら、何にも考えずに算術命令かませる
+- 文字列
+  iconv "WCHAR_T" は移植性ないらしい
+    確かに、そもそもlocaleの違う世界ではwchar_tのサイズも別かもしれんのにね
+  [foreign] <-(iconv)-> [MultiByte] <-(mb*/wc*関数)-> [WideChar] とな
+    line_buffer_tのwchar_tベタ書きをやめてlocaleの表現でバッファ
+    必要に応じてそこにmbtowcとかをかまして取り出せるように
+- wcsnbtombs(3) がないので, iconv_buffer_putwsのサイズ引数は見送り
+# [2011-01-12] 内部文字列表現
+[ wchar_tを使う ]
+pros.
+- stdioがそのまま使えて楽。
+cons.
+- locale実装依存
+- 複数のcoding setを同時に扱えない(setlocale()に依存する変換だから)
+- wchar_tのサイズ
+[ 自前char32_tとiconvを使う ]
+pros.
+- 複数のcoding setを統一して扱える？
+cons.
+- めんどい
+[ 結局 ]
+内部実装は wchar_t を使ってしまおう
+stream-external-format が必要なら "WCHAR_T" にiconvする
+-- glibc のドキュメントに例が
+iconv結果をfmemopenする？
+-- wchar_tにするとwcstombsが必要くさい
+-- fwideがあるから大丈夫なのかな？
+-- nl_langinfo(CODESET)のMultiByteにiconvしつつ読めるfopencookieを・・
+つまり、wchar_t と iconv を使いましょう、ということで
+
+* <2011-02-10>
+# prologue
+
+benkyou memo.
+
+# Cあたりのモデル
+## locale
+globalに、codesetとencodingとその他色々を指定する
+
+## wchar_t
+「実装がサポートするcodesetでの最大値を格納できる整数型」
+内部表現やサイズは実装依存。
+
+例)
+- GNU/Linux: 4byte, UCS4
+- Windows, Java: 2byte, UCS2. このせいでWindowsのwchar_tはBMPしか扱えない。
+- BSD系列: locale依存
+
+以上から、wchar_t を localeを跨いで使用すると、何が出るのかわからない。
+「localeを切り替えまくればなんでもwchar_tに入れられるぜ」というのは幻想
+
+よって、main()の頭の方でsetlocale(LC_ALL, "");して、以後そのlocale一本で行くのが賢明
+
+
+#include <locale.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <stdlib.h>
+
+int main(){
+  // EUC-JP で "あいうえお\n";
+  char raw_str[] = "\xa4\xa2\xa4\xa4\xa4\xa6\xa4\xa8\xa4\xaa";
+  wchar_t w_str[10];
+  size_t w_str_len = sizeof(w_str) / sizeof(wchar_t);
+  wmemset(w_str, L'\0', w_str_len);
+
+  // EUC-JP(JIS X 0208) を一意に表す数値に変換してるのは間違いない。
+  setlocale(LC_ALL, "ja_JP.eucJP");
+  mbstowcs(w_str, raw_str, w_str_len);
+
+  // たぶん "あいうえお => あいうえお" とEUC-JPで出るはず
+  wprintf(L"%s => %ls\n", raw_str, w_str);
+
+
+  // Latin-1(ISO 8859-1)
+  setlocale(LC_ALL, "en_US.iso88591");
+
+  // 生charの方が化けるのはともかく、wchar_tの方も化けてもおかしくない
+  wprintf(L"%s => %ls\n", raw_str, w_str);
+}
+
+Ubuntuでは wchar_t が UCS4 なので、なんともなかった・・
+> あいうえお => あいうえお
+> ¢¨ => あいうえお
+
+## iconv(3)
+setlocale(3)を一回しか呼ばないとしても、「localeと関係ないencodingの文字列も同時に扱いたい」という機会がある。標準Cではその手段はない。
+
+*nixではiconv(3)を使ってencodingを変換できる。
+しかし、（localeから見て）未知のencodingを直接wchar_tに突っ込めるわけではない。
+（EUC-JP用のwchar_tに、Unicodeを突っ込むってどういう）
+
+手としては、こんな感じで「localeのencodingをsupersetとして使う」ことでwchar_tに出来なくもない。
+
+ +-----------+             +--------------+ --(mb*towc*)-> +-----------------+
+ |第三のchar[]| <-(iconv)-> |localeのchar[]|                |localeのwchar_t[]|
+ +-----------+             +--------------+ <-(wc*tomb*)-> +-----------------+
+
+## FILE*
+mbsとかwcsとかつく関数はエラー処理がめんどくさすぎるので、fgetwc, fputwc, wprintfといった'w'付きの関数を使うのが楽。
+ただ、charを扱う関数とwchar_tを扱う関数を混ぜて用いることは出来ない。fwide(3)の項目を参照。
+
+ただ、localeは一個しかないので、これらの関数は現在のlocaleのcodingにしたがってmbs<->wcs変換を行う。第三のcodingは扱えない。
+
+
+# C++のモデル
+
+## C++ locale 概要
+C++では、複数のlocaleを同時に扱うことが出来る。
+
+まず、std::locale::global()に渡したものが globalなlocaleになる。
+さらに、std::localeクラスを作れば、好きなlocaleをいくつでも生産できる。
+そのlocaleをstd::istreamやstd::ostreamにimbue()関数経由で仕込んでやれば、別のlocaleを持ったstreamを作ってしまうことができる。
+さらにさらに, operator<<, operator>> は、ストリームの型と引数の型が違っていても、上手いこと相互運用することができる。
+## wchar_t と char16_t/char32_t
+「なんでもwchar_tに出来る！大勝利！」という気がするが、それでもwchar_tは、相変わらずのwchar_tであるはずだ。
+複数のlocaleを扱う際に、wchar_tは何のwchar_tなんだろう？？
+
+- locale毎に違うwchar_t
+  複数のstreamから一見同じwchar_t型の値が出てくるけれど、実は内部表現が違う、というパターン。Cと同じだ。
+  運用でカバーするわけで、すごくめんどくさいぞ。wchar_t<EUC-JP>とかtemplateにしてほしい。templateが無限に増えそうだが。
+- 対応する全てのlocaleのcodepointを一意に決められる「超wchar_t」
+  wchar_tが最強ならどうとでもなる。無限にwchar_tがでかくなりそうdakedo.
+  Unicodeと今昔文字鏡とTRONコードとを一意に相互変換出来る能力が求められているのだ。
+- 実はglobal localeのwchar_tに切り詰めている
+  上のiconv(3)のところで書いたような変換をこっそりやっている、というパターン
+  楽といえば楽だけど、勝手に文字の情報が切り詰められているかもしれない。奇妙だ。
+ 
+どれなんだろう？　実装依存？
+libstdc++ 全部UCS-4になるので、何の問題もないのだけれど
+C++0x/C1xではchar16_t/char32_tが使えるので、「超wchar_t」として相互運用することはできるのかも
+## codecvt
+・・・
+iconvの代わりにはならなそうだ
+- localeに紐づけられている。
+- localeにくっついているということは localeのMBS<->WCS変換専用ということだ
+- それを裏付けるかのように、template引数が「文字の型」である。
+
+## streambuf
+iconvを仕込む層としてはここが妥当。
+Cの場合、fopencookieやfreopenなんかの非標準関数を使わないといけないので
+
+## cstdioとの関係
+std::ios::sync_with_stdio(false);の話
+しかし、「Cのlocaleをclass化したもの」のようにしか思えないなー
+str/wcsの関数がクラス化で名前が整理されてはいるが、
+# Common Lispのモデル
+
+## character型
+
+## standard-char
+
+## base-charとextended-char
+
+## 文字列(string)
+
+* <2011-02-09>
+report_errorを直す
+     report_errorといいつつassertionなので、もうそういう感じで改名しましょう
+          nonnull_assert, unreachable_assertとか候補はあるけど・・
+          lisp_assertでいいかな。それともinternal_error??
+どうでもいいけど、C++で「状態を変化させないassert」を組むのって面倒だよね
+     演算子overloadによる
+     const_castしないといけないのか？？
+libtoolize(?) + test分離
+
+* <2011-02-08>
+
+
+[2011-02-08]
+
+how to eval:  (+ 1 2 (- 3 4))
+
+#0-0 push-pc: PCに任意のS式を突っ込む
+  pc  = (+ 1 2 (- 3 4))
+  op  = nil
+  arg = []
+  val = []
+
+#0-1 eval: PCの一番上を評価する
+   consだった -> Operator呼出
+
+  pc[1]  = (+ 1 2 (- 3 4))
+  op[1]  = +
+  arg[1] = []
+  value  = []
+
+#1-1 Operator '+' lambda list
+   pc[1]  = (+ ARG[0] 2 (- 3 4))
+   op[1]  = +
+   arg[1] = [1]
+   value  = []
+
+#1-2 Operator '+' lambda list (cont'd)
+   pc[1]  = (+ ARG[0] ARG[1] (- 3 4))
+   op[1]  = +
+   arg[1] = [1, 2]
+   value  = []
+  
+#1-3 Operator '+' lambda list (cont'd)
+   consだった -> operator呼出
+
+   pc[2]  = (- 3 4)
+   op[2]  = -
+   arg[2] = []
+   value  = []
+
+#2-1 Operator '-' lambda list
+   pc[2]  = (- ARG[0] 4)
+   op[2]  = -
+   arg[2] = [3]
+   value  = []
+
+#2-2 Operator '-' lambda list (cont'd)
+   pc[2]  = (- ARG[0] ARG[1])
+   op[2]  = -
+   arg[2] = [3, 4]
+   value  = []
+
+#2-3 Operator '-' body （arg[]を渡して関数bodyへ）
+   pc[2]  = (- ARG[0] ARG[1])
+   op[2]  = -
+   arg[2] = [3, 4] //消えてもいい
+   value  = [-1]
+
+#2-4 Operator '-' return
+   pc[1]  = (+ ARG[0] ARG[1] RET[0])
+   op[1]  = +
+   arg[1] = [1, 2]
+   value  = [-1]
+
+#1-4 値を動かす
+   pc[1]  = (+ ARG[0] ARG[1] ARG[2])
+   op[1]  = +
+   arg[1] = [1, 2, -1]
+   value  = []
+
+#1-5 Operator '+' body
+   pc[1]  = (+ ARG[0] ARG[1] ARG[2])
+   op[1]  = +
+   arg[1] = [1, 2, -1]
+   value  = [2]
+
+#1-6 Operator '+' return
+   pc[0]  = RET[0]
+   op[0]  = nil
+   arg[0] = []
+   value  = [2]
+
+#0-2 return
+   pc[0]  = 2
+   op[0]  = nil
+   arg[0] = []
+   value  = [] 
+
+  
+tail call -- 最後の呼出に関しての特殊な扱い
+  ふつう -> よんで値とってもどる
+  まつび -> スタックフレームの再利用
+  
+args は共有したい。
+form 書き換えはまずいか -- debug-ability的に
+
+Boost.CFFI !?
+
+readerの設計を・・？
+        iterator取る
+        std::istream取る
+        FILE*取る
+        string取る
+       
+        localeが要る（toupper/tolowerのため -- readtableにまかすか）
+dynamic value unwinding stack
+
+* <2011-02-01> いつかの日報
+内部的にシステム値に触るシンボルの値
+
+    システム側（readerとか）が毎回頑張って表引きして動く
+    システム側でキャッシュしておき、シンボル（*package*とか）はそれを共有する。書き換えがあったら・・
+        シンボルへの書き込みと同時にキャッシュをフラッシュし、システムに引き直してもらう
+        シンボルが責任をもって対象変数も書き換える。(pointer to lisp_ptr だね)
+
+第二案（キャッシュフラッシュ）を採用の予定。シンボルにフラグを追加する
+あと、wiki目次
+
+    現状
+    実装メモ
+        Lisp仕様メモ
+        C/C API仕様メモ
+        （細かくジャンル分けすると書きにくそうだけど）
+    日報
+
+いつもの日記で月報位書きましょう
+C++化を検討してみる。
+Condition(やObject)をAnyにしまって、Numberを引っ張り出す
