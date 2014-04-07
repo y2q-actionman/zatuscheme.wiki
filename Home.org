@@ -1,6 +1,10 @@
+;; -*- mode: org; coding: utf-8 -*-
+
 Welcome to the zatuscheme wiki!
 
 - [[https://github.com/y2q-actionman/zatuscheme/wiki/release_beta][beta release note]]
+
+- [[https://github.com/y2q-actionman/zatuscheme/wiki/beta_crazy_points][zatuscheme version beta の実装の変なところ]]
 
 - [[https://github.com/y2q-actionman/zatuscheme/wiki/release_alpha_1][alpha.1 release note]]
 
