@@ -137,8 +137,7 @@ zatuscheme のマクロは、各オペレータの呼び出し規約で表現さ
 タは、引数を評価しないで受けとり (=Passing::quote= 規約)、
 =SyntaxRules= オブジェクトを作成する。
 
-この =SyntaxRules= オブジェクトが呼び出されると、引数で与えた式を評価せ
-ずに受けとり(=Passing::quote= 規約)、展開し、さらに再び評価する
+この =SyntaxRules= オブジェクトが呼び出されると、引数で与えた式をそのまま受けとり(=Passing::whole= 規約)、展開し、さらに再び評価する
 (=Returning::code= 規約)。
 
 ** =traditional-transformer=
@@ -151,7 +150,7 @@ zatuscheme のマクロは、各オペレータの呼び出し規約で表現さ
 (=Returning::code= 規約)こととなる。
 
 ** =sc-macro-transformer=
-独自の組み込みオペレータ =sc-macro-transformer== の呼び出しとなる。この
+独自の組み込みオペレータ =sc-macro-transformer= の呼び出しとなる。この
 組み込みオペレータは、 =IProcedure= を受けとり、それの呼び出し規約を
 =Passing::whole=, =Returning::code=, =Leaving::after_returning_op= へと
 変更したものを返す。
