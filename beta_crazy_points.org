@@ -168,7 +168,7 @@ zatuscheme のマクロは、各オペレータの呼び出し規約で表現さ
 ** コード
 - =syntax-rules= :: =builtin_syntax.cc=
 - =traditional-transformer=, =sc-macro-transformer= :: =builtin_extra.cc=
-- =define=syntax=, =let-syntax=, =letrec-syntax= :: =builtin_extra.cc=
+- =define-syntax=, =let-syntax=, =letrec-syntax= :: =builtin_extra.cc=
 
 * ネイティブオペレータの実装規約
 C++ コードへと落ちるネイティブオペレータは、以下の規約で実装される。
@@ -182,9 +182,9 @@ C++ コードへと落ちるネイティブオペレータは、以下の規約�
   このクラスは、VMの持つスタックへの参照を持つだけのもので、VMのスタッ
   クに =opetator[]= でアクセスするために使われている。
 
-- さらに、 =BuiltinNProc= 構造体の値の定義を行うファイルを用意する。
+- さらに、 =NProcedure= 構造体の値の定義を行うファイルを用意する。
 
-  この構造体は、 C++ 関数に Lisp オブジェクトとしての情報を与えるための
+  この構造体は、 ネイティブオペレータの実体となる構造体であり、C++ 関数に Lisp オブジェクトとしての情報を与えるための
   ものである。各 C++ 関数への関数ポインタに加え、名前や呼び出し規約を格
   納する。
 
@@ -193,14 +193,13 @@ C++ コードへと落ちるネイティブオペレータは、以下の規約�
   =builtin.cc= から =#include= している。できるかぎりバイナリを小さくし
   ようとしてこうした気がする。
 
-処理系の初期化時に、 =BuiltinNProc= 構造体から =NProcesure= を作成して、
-ネイティブオペレータを指す Lisp オブジェクトとなる。
+処理系の初期化時に、 =NProcedure= 定義から、ネイティブオペレータを指す Lisp オブジェクトを作り出す。
   
 ** コード
 - =ZsArgs= クラス :: =vm.hh=
 - 関数プロトタイプを与えるヘッダ :: =builtin_*.hh=
-- =BuiltinNProc= クラス :: =builtin.hh=
-- =BuiltinNProc= 定義を与えるヘッダ :: =builtin_*.defs.hh=
+- =NProcedure= クラス :: =procedure.hh=
+- 各関数の =NProcedure= 定義を与えるヘッダ :: =builtin_*.defs.hh=
 
 * GrowList クラス
 C++ から cons list を扱うためのユーティリティ。 =push()= すると、内部で
@@ -212,7 +211,7 @@ C++ から cons list を扱うためのユーティリティ。 =push()= する�
 たため、用例は数えるほどしか残っていない。
 
 TAO 言語にあったということで、リスペクトしてこう名付けたはず。これ自体
-はよくあるパターンなので、 zatuscheme のオブジェクトして出すのもまあ有
+はよくあるパターンなので、 zatuscheme のオブジェクトとして出すのもまあ有
 用かもしれない。
 
 ** コード
